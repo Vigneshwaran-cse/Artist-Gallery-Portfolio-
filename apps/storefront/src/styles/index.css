@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #EFE1D0;
+    color: #3A281F;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #EFE1D0;
+    color: #3A281F;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+.studio-container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 4.5vw, 6.5rem);
+  padding-right: clamp(1rem, 4.5vw, 6.5rem);
+}
+
+.perspective-gallery {
+  perspective: 1400px;
+}
+
+.perspective-card {
+  perspective: 1100px;
+}
+
+/* Liquid-glass translucent warm sunlit cream surfaces */
+.studio-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(250, 241, 229, 0.78) 0%,
+    rgba(241, 227, 210, 0.64) 100%
+  );
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 12px 32px -12px rgba(58, 40, 31, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+}
+
+.studio-glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(247, 241, 232, 0.16) 0%,
+    rgba(233, 220, 206, 0.08) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 12px 30px -12px rgba(24, 33, 27, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Global warm sunlit stucco plaster texture */
+.studio-plaster-wall {
+  background-color: #EFE1D0;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(239, 225, 208, 0.18) 0%,
+      rgba(239, 225, 208, 0.34) 100%
+    ),
+    url('/brand/plaster-sunlight-bg.webp');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+@keyframes plasterDrift {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+.animate-plaster-drift {
+  animation: plasterDrift 28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-plaster-drift {
+    animation: none;
+  }
+}

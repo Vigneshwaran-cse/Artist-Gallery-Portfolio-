@@ -1,0 +1,550 @@
+{
+  "generated_at": "2026-12-18T20:19:42.875Z",
+  "catalogue_path": "data/atelier_noire_studio_artwork_catalogue.json",
+  "arts_directory": "Arts",
+  "total_catalogue_entries": 28,
+  "total_image_files_in_arts": 25,
+  "matched_artwork_entries": 25,
+  "missing_artwork_entries": 3,
+  "duplicate_files_in_arts": [],
+  "unmatched_images_in_arts": [],
+  "entries_requiring_manual_verification": 28,
+  "discrepancy_explanation": "Catalogue contains 28 subjects. Arts/ contains 25 UUID-named PNGs (file_00000000*.png) that visually match the cleaned/restored presentation versions of 25 catalogue subjects. Three catalogue subjects (#4 Indigo Mandala, #21 The Monday Rose, #22 Blue Blossoms, Repeated) have no image file in Arts/ (28 - 3 = 25). All 28 raw camera originals (1000121593.webp–1000121623.jpg) are also absent from Arts/.",
+  "matches": [
+    {
+      "artwork_number": 1,
+      "title": "The Wild Stallion",
+      "slug": "wild-stallion",
+      "expected_original_filename": "1000121593.webp",
+      "expected_restored_filename": "a_high_resolution_clean_straight_on_monochrome_c.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000a2f481fabe47f1d5fdad9968.png",
+      "matched_restored_sha256": "798663d7fe9c7d72e3050c5e68395c968592399dbf48c8f6dcb6c718baea5861",
+      "matched_restored_width": 1086,
+      "matched_restored_height": 1448,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified rearing black horse in smoky clouds (contact sheet row 4 col 1). Original 1000121593.webp absent from Arts/.",
+      "missing_files": [
+        "1000121593.webp"
+      ]
+    },
+    {
+      "artwork_number": 2,
+      "title": "Facets of Light",
+      "slug": "facets-of-light",
+      "expected_original_filename": "1000121595.webp",
+      "expected_restored_filename": "a_clean_high_contrast_graphite_pencil_drawing_on.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000391c81fab15b10e133b7e46b.png",
+      "matched_restored_sha256": "94886264eb476bb44fed91afd6d4dcfe7ed0e5a5396a4e3204ad2671b5a0cf90",
+      "matched_restored_width": 1205,
+      "matched_restored_height": 1305,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified faceted graphite diamond study (with dated signature). Original 1000121595.webp absent from Arts/.",
+      "missing_files": [
+        "1000121595.webp"
+      ]
+    },
+    {
+      "artwork_number": 3,
+      "title": "Tulips in Bloom",
+      "slug": "tulips-in-bloom",
+      "expected_original_filename": "1000121596.webp",
+      "expected_restored_filename": "a_clean_high_resolution_scanned_photographed_cray.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000006c5481fa85c600ef5768854b.png",
+      "matched_restored_sha256": "24d74df65a0baf2445c7663de435983ad8b4fec3425a1d6dcc0c254de5848b71",
+      "matched_restored_width": 1192,
+      "matched_restored_height": 1320,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified five red tulips with green leaves (contact sheet row 3 col 2). Original 1000121596.webp absent from Arts/.",
+      "missing_files": [
+        "1000121596.webp"
+      ]
+    },
+    {
+      "artwork_number": 4,
+      "title": "Indigo Mandala",
+      "slug": "indigo-mandala",
+      "expected_original_filename": "1000121597.jpg",
+      "expected_restored_filename": "mandala_artwork_restored.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": null,
+      "matched_restored_sha256": null,
+      "matched_restored_width": null,
+      "matched_restored_height": null,
+      "match_confidence": "missing_all_images",
+      "requires_manual_verification": true,
+      "verification_notes": "No matching original or restored file found inside Arts/. Contact sheet shows this subject externally, but local files (1000121597.jpg / mandala_artwork_restored.png) are missing.",
+      "missing_files": [
+        "1000121597.jpg",
+        "mandala_artwork_restored.png"
+      ]
+    },
+    {
+      "artwork_number": 5,
+      "title": "Joy in Motion",
+      "slug": "joy-in-motion",
+      "expected_original_filename": "1000121599.webp",
+      "expected_restored_filename": "a_clean_high_resolution_hand_drawn_colored_penci.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000008fbc81fa8fc20130b470fabf.png",
+      "matched_restored_sha256": "e3e81bb01f4239d81177fb40efe29a6b245a5bb9ed8fbbc90421fb0fb564c392",
+      "matched_restored_width": 1112,
+      "matched_restored_height": 1415,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified smiling straw-hat character against blue sky (contact sheet row 2 col 3). Original 1000121599.webp absent from Arts/.",
+      "missing_files": [
+        "1000121599.webp"
+      ]
+    },
+    {
+      "artwork_number": 6,
+      "title": "A Gentle Gaze",
+      "slug": "a-gentle-gaze",
+      "expected_original_filename": "1000121600.webp",
+      "expected_restored_filename": "a_highly_detailed_black_and_white_pencil_graphite.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000b93081fa9921266c85192989.png",
+      "matched_restored_sha256": "edfe9658bcd01e7de5c3167d5c4662194911f3ae71e433ac43e7dddd9f595607",
+      "matched_restored_width": 1087,
+      "matched_restored_height": 1447,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified graphite puppy portrait (contact sheet row 4 col 2). Original 1000121600.webp absent from Arts/.",
+      "missing_files": [
+        "1000121600.webp"
+      ]
+    },
+    {
+      "artwork_number": 7,
+      "title": "Quiet Portrait",
+      "slug": "quiet-portrait",
+      "expected_original_filename": "1000121601.webp",
+      "expected_restored_filename": "a_highly_detailed_realistic_pencil_graphite_sketch.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000432881faa5ddf747b283818c.png",
+      "matched_restored_sha256": "c7790bdffc1a4e407e84b3f5098c4404552eb2a3689e0e9dae70cb149d735a5b",
+      "matched_restored_width": 1086,
+      "matched_restored_height": 1448,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified front-facing female pencil portrait (contact sheet row 4 col 5). Original 1000121601.webp absent from Arts/.",
+      "missing_files": [
+        "1000121601.webp"
+      ]
+    },
+    {
+      "artwork_number": 8,
+      "title": "A Starry Night",
+      "slug": "a-starry-night",
+      "expected_original_filename": "1000121602.webp",
+      "expected_restored_filename": "starry_night_artwork_photo_restored.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000006f2881fa917d2ec3c56a60c1.png",
+      "matched_restored_sha256": "82f84f51128d3a75861db060a1115c0c4be65968223fe1f6eddf4423723204ed",
+      "matched_restored_width": 500,
+      "matched_restored_height": 755,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified starry night landscape (500x755, contact sheet row 7 col 4). Original 1000121602.webp absent from Arts/.",
+      "missing_files": [
+        "1000121602.webp"
+      ]
+    },
+    {
+      "artwork_number": 9,
+      "title": "Peacock in Blue",
+      "slug": "peacock-in-blue",
+      "expected_original_filename": "1000121603.jpg",
+      "expected_restored_filename": "blue_peacock_mandala_restored.png; a_crisp_high_detail_top_down_photograph_of_a_han.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000dfb882078a4929eb07ce11d5.png",
+      "matched_restored_sha256": "c6396910f19a7003d58c1efcfaac22b2ed907d1ea66272eace5fc8ab9975bd71",
+      "matched_restored_width": 1176,
+      "matched_restored_height": 1337,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified blue peacock ornate mandala (contact sheet row 3 col 6). Original 1000121603.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121603.jpg"
+      ]
+    },
+    {
+      "artwork_number": 10,
+      "title": "Sunflower Geometry",
+      "slug": "sunflower-geometry",
+      "expected_original_filename": "1000121604.jpg",
+      "expected_restored_filename": "a_clean_hand_drawn_colored_pencil_marker_illustra.png; sunflower_botanical_artwork_cleaned.png (multiple generated versions)",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_0000000099b481faa56a5600eaf6308a.png",
+      "matched_restored_sha256": "24def9917ff2143f78a92dfcb5a3ae339b1a4c87b6fcfc6df4c81fb799de58ed",
+      "matched_restored_width": 1254,
+      "matched_restored_height": 1254,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified half-sunflower geometric botanical study (contact sheet row 1 col 2). Original 1000121604.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121604.jpg"
+      ]
+    },
+    {
+      "artwork_number": 11,
+      "title": "Red Botanical Circle",
+      "slug": "red-botanical-circle",
+      "expected_original_filename": "1000121605.jpg",
+      "expected_restored_filename": "a_clean_high_resolution_scan_photograph_of_a_hand.png; red_floral_artwork_cleaned.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000008a288211bdee72ced336f872.png",
+      "matched_restored_sha256": "ef84bada948f3aa9c11c7b01fa149d56eeb506a0d860a319fc0a06caa3312b6f",
+      "matched_restored_width": 1254,
+      "matched_restored_height": 1254,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified red botanical wreath circle (contact sheet row 3 col 1). Original 1000121605.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121605.jpg"
+      ]
+    },
+    {
+      "artwork_number": 12,
+      "title": "The Blue Lantern",
+      "slug": "the-blue-lantern",
+      "expected_original_filename": "1000121606.jpg",
+      "expected_restored_filename": "a_clean_high_resolution_photo_scan_of_a_hand_draw.png; blue_lantern_artwork_cleaned.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000c388821181c4e1b320881622.png",
+      "matched_restored_sha256": "10ac97c41c077668d2d4603ecd29abc3118b1d49b2f8a7aaab19a622560e2bd6",
+      "matched_restored_width": 1105,
+      "matched_restored_height": 1423,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified ornate blue-ink street lantern (contact sheet row 2 col 6). Original 1000121606.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121606.jpg"
+      ]
+    },
+    {
+      "artwork_number": 13,
+      "title": "Red Lotus Study",
+      "slug": "red-lotus-study",
+      "expected_original_filename": "1000121607.jpg",
+      "expected_restored_filename": "a_clean_hand_drawn_colored_pencil_pen_artwork_on.png; red_lotus_artwork_cleaned.png (multiple generated versions)",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000003b9c8211b715b497c6541ace.png",
+      "matched_restored_sha256": "3612ba624301d917b26605dcac284a87329dc068ba1e8dc984cb27e002f5c307",
+      "matched_restored_width": 1091,
+      "matched_restored_height": 1442,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified red lotus blossoms over charcoal rectangle (contact sheet row 1 col 3). Original 1000121607.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121607.jpg"
+      ]
+    },
+    {
+      "artwork_number": 14,
+      "title": "The Watching Eye",
+      "slug": "the-watching-eye",
+      "expected_original_filename": "1000121608.jpg",
+      "expected_restored_filename": "blue_eye_artwork_cleaned.png; blue_eye_artwork_cleaned_v2.png (multiple generated versions); a_clean_high_resolution_monochrome_blue_ballpoin.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000000c108207afc804969b827b8b.png",
+      "matched_restored_sha256": "bfcd6dea4d4c735fd6aeba9dfc48241735d9d4247a1ee996660dc9da6fd955be",
+      "matched_restored_width": 1094,
+      "matched_restored_height": 1437,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified monochrome blue ballpoint eye (contact sheet row 2 col 4). Original 1000121608.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121608.jpg"
+      ]
+    },
+    {
+      "artwork_number": 15,
+      "title": "Blue Lotus Bloom",
+      "slug": "blue-lotus-bloom",
+      "expected_original_filename": "1000121609.jpg",
+      "expected_restored_filename": "a_clean_high_resolution_front_facing_image_of_a_h.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000ed248211924422800d1cec76.png",
+      "matched_restored_sha256": "9aed5df6b0a4ed31d4815817c505711968dfa3e64a3db1041b8061aed0491041",
+      "matched_restored_width": 1088,
+      "matched_restored_height": 1446,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified single blue-violet lotus bloom (contact sheet row 2 col 2). Original 1000121609.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121609.jpg"
+      ]
+    },
+    {
+      "artwork_number": 16,
+      "title": "Blue Lily in Ink",
+      "slug": "blue-lily-in-ink",
+      "expected_original_filename": "1000121610.jpg",
+      "expected_restored_filename": "a_clean_high_resolution_close_up_of_a_hand_drawn.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_0000000063f08211a20d37a58edcb6c9.png",
+      "matched_restored_sha256": "6951c244cd2a293e89c535393008a7b2b90a6986fa753a1ca6d09c81f1415ec6",
+      "matched_restored_width": 1092,
+      "matched_restored_height": 1441,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified blue ink lily with curled petals (contact sheet row 2 col 1). Original 1000121610.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121610.jpg"
+      ]
+    },
+    {
+      "artwork_number": 17,
+      "title": "Floral Reverie",
+      "slug": "floral-reverie",
+      "expected_original_filename": "1000121611.jpg",
+      "expected_restored_filename": "a_clean_high_resolution_pencil_sketch_on_white_pa.png; floral_graphite_artwork_cleaned.png (multiple generated versions)",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000005bb88211942a84746c7a914a.png",
+      "matched_restored_sha256": "028022208eea8813e875e5479fdd3e7755f7c4d3359df216fb6a5023f730178e",
+      "matched_restored_width": 1100,
+      "matched_restored_height": 1429,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified delicate graphite floral bouquet with swirls (contact sheet row 2 col 5). Original 1000121611.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121611.jpg"
+      ]
+    },
+    {
+      "artwork_number": 18,
+      "title": "Quiet Tulip",
+      "slug": "quiet-tulip",
+      "expected_original_filename": "1000121612.jpg (re-uploaded as 1000121640.png; same artwork)",
+      "expected_restored_filename": "lotus_graphite_artwork_cleaned.png; a_clean_high_contrast_graphite_pencil_drawing_on.png (later rendition)",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000004fa88211a55a91f2c0278fda.png",
+      "matched_restored_sha256": "c4332de62727502a05ca5ad07889d7501ad3e01ad30c0d3a3fce74cf9c6d633a",
+      "matched_restored_width": 1092,
+      "matched_restored_height": 1441,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified single graphite cupped tulip/lotus with sprigs (contact sheet row 1 col 4). Original 1000121612.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121612.jpg (re-uploaded as 1000121640.png; same artwork)"
+      ]
+    },
+    {
+      "artwork_number": 19,
+      "title": "A New Year in Colour",
+      "slug": "a-new-year-in-colour",
+      "expected_original_filename": "1000121613.jpg",
+      "expected_restored_filename": "a_clean_well_lit_watercolor_and_pencil_artwork_on.png; new_year_artwork_cleaned.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000cbb48211bec35473fd06ef51.png",
+      "matched_restored_sha256": "9fde62860eabf78b85b13bde2064b06ad7aa6e9b4026fbfeae968426f28e4cce",
+      "matched_restored_width": 1094,
+      "matched_restored_height": 1438,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified Happy New Year 2026 watercolor & mandala artwork (contact sheet row 3 col 3). Original 1000121613.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121613.jpg"
+      ]
+    },
+    {
+      "artwork_number": 20,
+      "title": "Two Roses, One Stem",
+      "slug": "two-roses-one-stem",
+      "expected_original_filename": "1000121614.jpg",
+      "expected_restored_filename": "a_clean_high_contrast_pencil_graphite_sketch_on_w.png; rose_artwork_cleaned.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_0000000064bc82079dfda8214ba9359d.png",
+      "matched_restored_sha256": "41ee33ed547ed222a4c43aad1125bfdd1c2152b6c33b43a378dad7a929b63a92",
+      "matched_restored_width": 1085,
+      "matched_restored_height": 1449,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified two graphite roses on branching stem (contact sheet row 1 col 5). Original 1000121614.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121614.jpg"
+      ]
+    },
+    {
+      "artwork_number": 21,
+      "title": "The Monday Rose",
+      "slug": "the-monday-rose",
+      "expected_original_filename": "1000121615.jpg",
+      "expected_restored_filename": "rose_bouquet_artwork_cleaned.png; rose_bouquet_ui_cleaned.png (multiple generated versions)",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": null,
+      "matched_restored_sha256": null,
+      "matched_restored_width": null,
+      "matched_restored_height": null,
+      "match_confidence": "missing_all_images",
+      "requires_manual_verification": true,
+      "verification_notes": "No matching original or restored file found inside Arts/. Contact sheet shows this subject externally, but local files (1000121615.jpg / rose_bouquet_artwork_cleaned.png; rose_bouquet_ui_cleaned.png (multiple generated versions)) are missing.",
+      "missing_files": [
+        "1000121615.jpg",
+        "rose_bouquet_artwork_cleaned.png; rose_bouquet_ui_cleaned.png (multiple generated versions)"
+      ]
+    },
+    {
+      "artwork_number": 22,
+      "title": "Blue Blossoms, Repeated",
+      "slug": "blue-blossoms-repeated",
+      "expected_original_filename": "1000121616.jpg",
+      "expected_restored_filename": "blue_flower_artwork_cleaned.png (multiple generated versions)",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": null,
+      "matched_restored_sha256": null,
+      "matched_restored_width": null,
+      "matched_restored_height": null,
+      "match_confidence": "missing_all_images",
+      "requires_manual_verification": true,
+      "verification_notes": "No matching original or restored file found inside Arts/. Contact sheet shows this subject externally, but local files (1000121616.jpg / blue_flower_artwork_cleaned.png (multiple generated versions)) are missing.",
+      "missing_files": [
+        "1000121616.jpg",
+        "blue_flower_artwork_cleaned.png (multiple generated versions)"
+      ]
+    },
+    {
+      "artwork_number": 23,
+      "title": "Violet Lilies",
+      "slug": "violet-lilies",
+      "expected_original_filename": "1000121618.jpg (re-uploaded in a later turn; same work)",
+      "expected_restored_filename": "purple_lilies_artwork_cleaned.png; a_crisp_high_detail_colored_pencil_illustration_o.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_0000000051408211b6913bf0c924a72b.png",
+      "matched_restored_sha256": "1c5097ecf8565eede5d0f80264871ded8406fd7b4e2cfef3b6393a897ff61a99",
+      "matched_restored_width": 1086,
+      "matched_restored_height": 1448,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified pink-violet lilies cluster (contact sheet row 3 col 5). Original 1000121618.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121618.jpg (re-uploaded in a later turn; same work)"
+      ]
+    },
+    {
+      "artwork_number": 24,
+      "title": "Blue Mandala on Paper",
+      "slug": "blue-mandala-on-paper",
+      "expected_original_filename": "1000121619.jpg",
+      "expected_restored_filename": "a_crisp_high_contrast_close_up_photo_of_the_same.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000001ef08211ae74a7a69adddd33.png",
+      "matched_restored_sha256": "da91f5a9e3a74b099c563e6b6f921eb49f6180416932d12d212155c55eab1d37",
+      "matched_restored_width": 1097,
+      "matched_restored_height": 1434,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified blue mandala filling spiral notebook page (contact sheet row 3 col 4). Original 1000121619.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121619.jpg"
+      ]
+    },
+    {
+      "artwork_number": 25,
+      "title": "The Elephant",
+      "slug": "the-elephant",
+      "expected_original_filename": "1000121620.jpg",
+      "expected_restored_filename": "a_highly_detailed_realistic_charcoal_pencil_drawi.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_000000005aa08211ac6b2b12ffd51b98.png",
+      "matched_restored_sha256": "ac4b77959fbbd6f712851a5b091ba7f3b5f8674d72ddb2c8ef5c62ccadd6e1bd",
+      "matched_restored_width": 1094,
+      "matched_restored_height": 1437,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified elephant head charcoal/graphite study with black side borders (contact sheet row 4 col 4). Original 1000121620.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121620.jpg"
+      ]
+    },
+    {
+      "artwork_number": 26,
+      "title": "A Bunch of Grapes",
+      "slug": "a-bunch-of-grapes",
+      "expected_original_filename": "1000121621.jpg",
+      "expected_restored_filename": "a_clean_high_contrast_photo_like_scan_of_a_graph.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_0000000053f88211b2585555a0055fa0.png",
+      "matched_restored_sha256": "b2025432081f4e352c0560106048e5a6340a71d7d712fcb7f31fb378a10e64ad",
+      "matched_restored_width": 1133,
+      "matched_restored_height": 1388,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified graphite grapes bunch with dark frame & caption (contact sheet row 1 col 6). Original 1000121621.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121621.jpg"
+      ]
+    },
+    {
+      "artwork_number": 27,
+      "title": "The Car Study",
+      "slug": "the-car-study",
+      "expected_original_filename": "1000121622.jpg",
+      "expected_restored_filename": "a_highly_detailed_black_and_white_realistic_pencil.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000e6808211898848a4597cf76a.png",
+      "matched_restored_sha256": "1a464206283960b44274a494d864179e98db788f2b7e1717c6a553722ac4e3f7",
+      "matched_restored_width": 1109,
+      "matched_restored_height": 1419,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified sideways graphite sports car study (contact sheet row 4 col 3). Original 1000121622.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121622.jpg"
+      ]
+    },
+    {
+      "artwork_number": 28,
+      "title": "Krishna in Colour",
+      "slug": "krishna-in-colour",
+      "expected_original_filename": "1000121623.jpg",
+      "expected_restored_filename": "a_vibrant_high_detail_colored_pencil_crayon_cubis.png",
+      "matched_original_image": null,
+      "matched_original_sha256": null,
+      "matched_restored_image": "Arts/file_00000000f6e88211903a5bd089ac334c.png",
+      "matched_restored_sha256": "0ab63b1aa28fe044f2ddef5473bdaf91147fce0e446adf4bb7a0d799d21853d2",
+      "matched_restored_width": 1168,
+      "matched_restored_height": 1346,
+      "match_confidence": "high_visual_restored_missing_original",
+      "requires_manual_verification": true,
+      "verification_notes": "Visually verified cubist Krishna portrait playing flute (contact sheet row 4 col 6). Original 1000121623.jpg absent from Arts/.",
+      "missing_files": [
+        "1000121623.jpg"
+      ]
+    }
+  ]
+}

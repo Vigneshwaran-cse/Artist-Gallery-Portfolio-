@@ -1,0 +1,48 @@
+{
+  "name": "atelier-noire-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atelier Noire Studio — Botanical Art Gallery Storefront & Artist Management Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:storefront": "npm --workspace=@atelier/storefront run dev",
+    "dev:admin": "npm --workspace=@atelier/artist-admin run dev",
+    "build": "npm --workspace=@atelier/shared-types run build && npm --workspace=@atelier/supabase-client run build && npm --workspace=@atelier/shared-ui run build && npm --workspace=@atelier/storefront run build && npm --workspace=@atelier/artist-admin run build",
+    "build:storefront": "npm --workspace=@atelier/storefront run build",
+    "build:admin": "npm --workspace=@atelier/artist-admin run build",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "manifest:sync": "tsx scripts/sync-artwork-manifest.ts",
+    "import:artworks": "tsx scripts/import-initial-artworks.ts",
+    "audit:catalogue": "tsx scripts/audit-catalogue-matching.ts",
+    "import:catalogue": "tsx scripts/import-catalogue-drafts.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.19.0",
+    "@typescript-eslint/parser": "^8.19.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "jsdom": "^25.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "overrides": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
