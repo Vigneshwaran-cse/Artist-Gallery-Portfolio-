@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm --workspace=@atelier/shared-types run build && npm --workspace=@atelier/supabase-client run build && npm --workspace=@atelier/shared-ui run build",
     "build": "tsc -p tsconfig.json && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc -p tsconfig.json --noEmit",
