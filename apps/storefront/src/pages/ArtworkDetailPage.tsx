@@ -88,7 +88,7 @@ export const ArtworkDetailPage: React.FC = () => {
     );
   }
 
-  const primaryPath = artwork.preview_image_path || artwork.original_image_path || '';
+  const primaryPath = artwork.original_image_path || artwork.preview_image_path || '';
   const allPaths = Array.from(
     new Set(
       [

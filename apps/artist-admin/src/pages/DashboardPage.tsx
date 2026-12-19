@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, PlusCircle } from 'lucide-react';
 import { formatStudioDate } from '@atelier/shared-types';
-import { RequestStatusBadge, StudioSpinner } from '@atelier/shared-ui';
+import { RequestStatusBadge, StudioNotice, StudioSpinner } from '@atelier/shared-ui';
 import {
   useAllArtworksAdmin,
   useAllCommissionRequestsAdmin,
@@ -12,11 +12,30 @@ import {
 import { getArtworkImageSrc } from '../lib/supabase';
 
 export const DashboardPage: React.FC = () => {
-  const { data: artworks = [], isLoading: artworksLoading } = useAllArtworksAdmin();
-  const { data: orders = [], isLoading: ordersLoading } = useAllOrderRequestsAdmin();
-  const { data: commissions = [], isLoading: commissionsLoading } =
-    useAllCommissionRequestsAdmin();
-  const { data: enquiries = [], isLoading: enquiriesLoading } = useAllEnquiriesAdmin();
+  const {
+    data: artworks = [],
+    isLoading: artworksLoading,
+    error: artworksError,
+  } = useAllArtworksAdmin();
+  const {
+    data: orders = [],
+    isLoading: ordersLoading,
+    error: ordersError,
+  } = useAllOrderRequestsAdmin();
+  const {
+    data: commissions = [],
+    isLoading: commissionsLoading,
+    error: commissionsError,
+  } = useAllCommissionRequestsAdmin();
+  const {
+    data: enquiries = [],
+    isLoading: enquiriesLoading,
+    error: enquiriesError,
+  } = useAllEnquiriesAdmin();
+
+  const loadErrors = [artworksError, ordersError, commissionsError, enquiriesError]
+    .filter(Boolean)
+    .map((err) => (err instanceof Error ? err.message : 'Unable to load studio records.'));
 
   const isLoading =
     artworksLoading || ordersLoading || commissionsLoading || enquiriesLoading;
@@ -106,6 +125,14 @@ export const DashboardPage: React.FC = () => {
           <PlusCircle className="h-4 w-4" /> Upload New Painting
         </Link>
       </header>
+
+      {loadErrors.length > 0 && (
+        <StudioNotice
+          tone="error"
+          title="Unable to load some studio records"
+          message={loadErrors.join(' ')}
+        />
+      )}
 
       {incompleteDrafts > 0 && (
         <div className="studio-glass px-5 py-4 rounded-xl border-l-4 border-l-[#A85F48] flex flex-col sm:flex-row sm:items-center justify-between gap-3">

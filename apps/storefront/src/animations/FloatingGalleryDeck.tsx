@@ -8,7 +8,7 @@ import {
 } from '@atelier/shared-types';
 import { AvailabilityBadge, StudioButton } from '@atelier/shared-ui';
 import { ExhibitionFrame } from '../components/ExhibitionFrame';
-import { getArtworkImageSrc } from '../lib/supabase';
+import { getArtworkImageSrc, getArtworkThumbnailSrc } from '../lib/supabase';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 
 interface FloatingGalleryDeckProps {
@@ -164,7 +164,8 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                     className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48] rounded-[2px]"
                   >
                     <ExhibitionFrame
-                      src={getArtworkImageSrc(item.preview_image_path || item.original_image_path)}
+                      src={getArtworkThumbnailSrc(item.preview_image_path || item.original_image_path)}
+                      fallbackSrc={getArtworkImageSrc(item.preview_image_path || item.original_image_path)}
                       alt={item.alt_text || item.title}
                       frameStyle={item.frame_style}
                       imageWidth={item.image_width}
@@ -233,7 +234,8 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                   className="group block w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48] rounded-[2px]"
                 >
                   <ExhibitionFrame
-                    src={getArtworkImageSrc(item.preview_image_path || item.original_image_path)}
+                    src={getArtworkThumbnailSrc(item.preview_image_path || item.original_image_path)}
+                    fallbackSrc={getArtworkImageSrc(item.preview_image_path || item.original_image_path)}
                     alt={item.alt_text || item.title}
                     frameStyle={item.frame_style}
                     imageWidth={item.image_width}

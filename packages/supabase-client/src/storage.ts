@@ -8,6 +8,25 @@ import type { StudioSupabaseClient } from './client.js';
 export const ARTWORKS_BUCKET = 'artworks';
 export const COMMISSION_REFERENCES_BUCKET = 'commission-references';
 
+/** Thumbnail object paths mirror the selected presentation image inside a thumbnails prefix. */
+export function getArtworkThumbnailStoragePath(storagePath: string | null | undefined): string | null {
+  if (
+    !storagePath ||
+    storagePath.startsWith('http://') ||
+    storagePath.startsWith('https://') ||
+    storagePath.startsWith('data:') ||
+    storagePath.startsWith('/')
+  ) {
+    return null;
+  }
+
+  const cleanPath = storagePath.replace(/^\/+/, '');
+  const slashIndex = cleanPath.lastIndexOf('/');
+  const dotIndex = cleanPath.lastIndexOf('.');
+  const withoutExtension = dotIndex > slashIndex ? cleanPath.slice(0, dotIndex) : cleanPath;
+  return `thumbnails/${withoutExtension}.webp`;
+}
+
 export function resolveArtworkImageUrl(
   supabase: StudioSupabaseClient | null,
   storagePath: string | null | undefined,
@@ -24,6 +43,14 @@ export function resolveArtworkImageUrl(
   if (!supabase) return storagePath;
   const { data } = supabase.storage.from(ARTWORKS_BUCKET).getPublicUrl(storagePath);
   return data.publicUrl;
+}
+
+export function resolveArtworkThumbnailUrl(
+  supabase: StudioSupabaseClient | null,
+  storagePath: string | null | undefined,
+): string {
+  const thumbnailPath = getArtworkThumbnailStoragePath(storagePath);
+  return resolveArtworkImageUrl(supabase, thumbnailPath ?? storagePath);
 }
 
 export function validateImageFile(
@@ -87,8 +114,33 @@ export async function readImageDimensions(
 
 export interface UploadArtworkResult {
   storagePath: string;
+  thumbnailStoragePath: string | null;
   sha256: string;
   dimensions: { width: number; height: number } | null;
+}
+
+async function createWebpThumbnail(file: File, maxEdge = 700): Promise<Blob | null> {
+  if (typeof createImageBitmap === 'undefined' || typeof document === 'undefined') return null;
+
+  let bitmap: ImageBitmap | null = null;
+  try {
+    bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+    return await new Promise((resolve) =>
+      canvas.toBlob((blob) => resolve(blob?.type === 'image/webp' ? blob : null), 'image/webp', 0.84),
+    );
+  } catch {
+    return null;
+  } finally {
+    bitmap?.close();
+  }
 }
 
 export async function uploadArtworkImage(
@@ -127,8 +179,24 @@ export async function uploadArtworkImage(
     }
   }
 
+  let thumbnailStoragePath: string | null = null;
+  if (folder !== 'details') {
+    const thumbnail = await createWebpThumbnail(file);
+    const candidateThumbnailPath = getArtworkThumbnailStoragePath(storagePath);
+    if (thumbnail && candidateThumbnailPath) {
+      const { error: thumbnailError } = await supabase.storage
+        .from(ARTWORKS_BUCKET)
+        .upload(candidateThumbnailPath, thumbnail, {
+          cacheControl: '31536000',
+          contentType: 'image/webp',
+          upsert: true,
+        });
+      if (!thumbnailError) thumbnailStoragePath = candidateThumbnailPath;
+    }
+  }
+
   onProgress?.(100);
-  return { storagePath, sha256, dimensions };
+  return { storagePath, thumbnailStoragePath, sha256, dimensions };
 }
 
 export async function uploadCommissionReferenceFile(

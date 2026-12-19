@@ -1,7 +1,5 @@
 import React, { useRef } from 'react';
-import { motion } from 'framer-motion';
 import type { ArtworkWithDetails, StudioCopyContent } from '@atelier/shared-types';
-import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { DecorativeCanvas } from './decor/DecorativeCanvas';
 import { HeroArtworkShuffle } from './HeroArtworkShuffle';
 import { HeroTypography } from './HeroTypography';
@@ -30,7 +28,6 @@ export const HeroExperience: React.FC<HeroExperienceProps> = ({
   isLoading,
   isInspecting = false,
 }) => {
-  const { prefersReducedMotion } = useResponsiveExhibition();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   return (
@@ -63,12 +60,7 @@ export const HeroExperience: React.FC<HeroExperienceProps> = ({
         </div>
 
         {/* Scroll Indicator Capsule */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: 0.65 }}
-          className="mt-4 sm:mt-8 flex justify-center"
-        >
+        <div className="mt-4 sm:mt-8 flex justify-center">
           <a
             href="#featured-collection"
             aria-label="Scroll to Featured Collection"
@@ -79,7 +71,7 @@ export const HeroExperience: React.FC<HeroExperienceProps> = ({
             </span>
             <span>Scroll</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { BotanicalDivider } from '@atelier/shared-ui';
+import { BotanicalDivider, InstagramLink } from '@atelier/shared-ui';
 import { useStudioCopy } from '../hooks/useStudioQueries';
 
 export const AboutPage: React.FC = () => {
@@ -25,7 +25,7 @@ export const AboutPage: React.FC = () => {
             <div className="md:col-span-6">
               <div className="border-[6px] border-[#704638] bg-[#F3EBDD] p-3 shadow-[0_18px_36px_-16px_rgba(58,40,31,0.22)] rounded-[2px]">
                 <img
-                  src="/brand/floral-mood-reference.png"
+                  src="/brand/floral-mood-reference.webp"
                   alt="Studio worktable with paints, brushes, and handmade drawing at Atelier Noire"
                   className="w-full h-auto object-contain block"
                 />
@@ -43,6 +43,13 @@ export const AboutPage: React.FC = () => {
                 Every piece keeps its full uncropped paper edges and natural feel, presented cleanly
                 so each line and colour can be enjoyed up close.
               </p>
+              <div className="pt-1">
+                <InstagramLink
+                  variant="editorial"
+                  label="Follow @atelier_noire.studio on Instagram"
+                  className="text-sm font-medium"
+                />
+              </div>
             </div>
           </div>
 

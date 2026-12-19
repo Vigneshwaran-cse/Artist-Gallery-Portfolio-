@@ -28,7 +28,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   // Hero peripheral floating petals entering gently from outer edge/top
   {
     id: 1,
-    src: '/images/petals/petal-1.png',
+    src: '/images/petals/petal-1.webp',
     left: '44%',
     top: '18%',
     mobileLeft: '90%',
@@ -49,7 +49,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   },
   {
     id: 2,
-    src: '/images/petals/petal-2.png',
+    src: '/images/petals/petal-2.webp',
     left: '91%',
     top: '54%',
     mobileLeft: '88%',
@@ -70,7 +70,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   },
   {
     id: 3,
-    src: '/images/petals/petal-3.png',
+    src: '/images/petals/petal-3.webp',
     left: '47%',
     top: '76%',
     mobileLeft: '6%',
@@ -91,7 +91,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   },
   {
     id: 4,
-    src: '/images/petals/petal-4.png',
+    src: '/images/petals/petal-4.webp',
     left: '94%',
     top: '36%',
     sizeDesktop: 24,
@@ -112,7 +112,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   // Featured desk exhibition perimeter petals
   {
     id: 5,
-    src: '/images/petals/petal-2.png',
+    src: '/images/petals/petal-2.webp',
     left: '21%',
     top: '22%',
     mobileLeft: '7%',
@@ -133,7 +133,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   },
   {
     id: 6,
-    src: '/images/petals/petal-1.png',
+    src: '/images/petals/petal-1.webp',
     left: '77%',
     top: '44%',
     mobileLeft: '90%',
@@ -154,7 +154,7 @@ const PETAL_SPRITES: PetalSpriteConfig[] = [
   },
   {
     id: 7,
-    src: '/images/petals/petal-4.png',
+    src: '/images/petals/petal-4.webp',
     left: '24%',
     top: '78%',
     sizeDesktop: 21,

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ArtworkWithDetails } from '@atelier/shared-types';
-import { BotanicalDivider, StudioSpinner } from '@atelier/shared-ui';
+import { BotanicalDivider } from '@atelier/shared-ui';
 import { isStorefrontConfigured } from '../lib/supabase';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { HeroArtworkFrame } from './HeroArtworkFrame';
@@ -185,8 +185,24 @@ export const HeroArtworkShuffle: React.FC<HeroArtworkShuffleProps> = ({
 
   if (isLoading && featuredArtworks.length === 0) {
     return (
-      <div className="lg:col-span-7 order-2 flex justify-center py-8 sm:py-12">
-        <StudioSpinner label="Arranging exhibition frames" />
+      <div
+        aria-hidden="true"
+        className="lg:col-span-7 order-2 flex flex-col items-center pt-1 lg:pt-0"
+      >
+        <div className="relative w-full max-w-[700px] h-[290px] sm:h-[445px] lg:h-[515px] xl:h-[550px] flex items-center justify-center">
+          <div
+            className="absolute w-[150px] sm:w-[228px] lg:w-[265px] xl:w-[296px] aspect-[3/4] rounded-[3px] border-[7px] sm:border-[10px] border-[#382318]/90 bg-[#F7EEDB] shadow-[0_18px_36px_-16px_rgba(32,18,12,0.35)]"
+            style={{ transform: 'translateX(-110px) translateY(12px) rotate(-6.5deg)' }}
+          />
+          <div
+            className="absolute w-[150px] sm:w-[228px] lg:w-[265px] xl:w-[296px] aspect-[3/4] rounded-[3px] border-[7px] sm:border-[10px] border-[#382318]/90 bg-[#F7EEDB] shadow-[0_18px_36px_-16px_rgba(32,18,12,0.35)]"
+            style={{ transform: 'translateX(110px) translateY(18px) rotate(6.5deg)' }}
+          />
+          <div className="relative z-10 w-[205px] sm:w-[305px] lg:w-[355px] xl:w-[395px] aspect-[3/4] rounded-[3px] border-[9px] sm:border-[12px] border-[#382318] bg-[#FBF6EE] shadow-[0_28px_54px_-16px_rgba(32,18,12,0.45)] p-3 sm:p-4">
+            <div className="h-full w-full border border-[#C6A26F]/45 bg-gradient-to-br from-[#F2E7D8] via-[#F8F1E7] to-[#E9D9C6]" />
+          </div>
+        </div>
+        <div className="mt-2 sm:mt-3 h-9 w-52 rounded-full bg-[#F5EDE1]/80 border border-[#704638]/15" />
       </div>
     );
   }
@@ -258,12 +274,7 @@ export const HeroArtworkShuffle: React.FC<HeroArtworkShuffleProps> = ({
       className="lg:col-span-7 order-2 flex flex-col items-center pt-1 lg:pt-0"
     >
       {/* Overlapping Three-Artwork Arch Stack */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.72, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-[700px] h-[290px] sm:h-[445px] lg:h-[515px] xl:h-[550px] flex items-center justify-center perspective-gallery overflow-visible"
-      >
+      <div className="relative w-full max-w-[700px] h-[290px] sm:h-[445px] lg:h-[515px] xl:h-[550px] flex items-center justify-center perspective-gallery overflow-visible">
         {trio.map((artwork, idx) => {
           const slot = getSlotForIndex(idx);
           const isFront = slot === 'front';
@@ -364,7 +375,7 @@ export const HeroArtworkShuffle: React.FC<HeroArtworkShuffleProps> = ({
                           ? 410
                           : 345
                   }
-                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  fetchPriority={isFront ? 'high' : 'auto'}
                   glarePosition={
                     isFront && isHoveredCard
                       ? { x: cardTilt.glareX, y: cardTilt.glareY }
@@ -375,7 +386,7 @@ export const HeroArtworkShuffle: React.FC<HeroArtworkShuffleProps> = ({
             </motion.div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* Active Frame Caption & Keyboard/Pointer Carousel Controls */}
       <div className="mt-2 sm:mt-3 flex items-center justify-center gap-2.5 sm:gap-3.5 px-2 max-w-full">

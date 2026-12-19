@@ -239,6 +239,7 @@ export interface MockSupabaseState {
     email: string;
     role: 'customer' | 'artist_admin';
     displayName: string;
+    avatarUrl?: string | null;
   } | null;
   artworks: typeof TEST_ARTWORKS;
   categories: typeof TEST_CATEGORIES;
@@ -285,9 +286,48 @@ export async function installSupabaseTestRoutes(
     const method = req.method();
 
     if (url.pathname.endsWith('/token') && method === 'POST') {
-      const body = req.postDataJSON() as { email?: string };
-      const email = body?.email ?? 'collector@example.com';
-      const isArtist = email.toLowerCase().includes('artist');
+      const grantType = url.searchParams.get('grant_type');
+      const body = (req.postDataJSON() ?? {}) as { email?: string; auth_code?: string };
+
+      if (grantType === 'pkce') {
+        const pkceAdmin = body.auth_code === 'google-admin-pkce-code';
+        state.currentUser = {
+          id: pkceAdmin
+            ? '99999999-9999-4999-8999-999999999999'
+            : '77777777-7777-4777-8777-777777777777',
+          email: pkceAdmin ? 'vick1976kkvv@gmail.com' : 'meera.google@gmail.com',
+          role: pkceAdmin ? 'artist_admin' : 'customer',
+          displayName: pkceAdmin ? 'Atelier Admin' : 'Meera Google Collector',
+          avatarUrl: 'https://lh3.googleusercontent.com/mock-avatar.png',
+        };
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            access_token: `mock-jwt-${state.currentUser.role}`,
+            token_type: 'bearer',
+            expires_in: 3600,
+            refresh_token: 'mock-refresh',
+            user: {
+              id: state.currentUser.id,
+              email: state.currentUser.email,
+              aud: 'authenticated',
+              role: 'authenticated',
+              user_metadata: {
+                full_name: state.currentUser.displayName,
+                avatar_url: state.currentUser.avatarUrl,
+              },
+            },
+          }),
+        });
+        return;
+      }
+
+      const email = (body?.email ?? 'collector@example.com').trim();
+      const isArtist = [
+        'saihaswitha913@gmail.com',
+        'vick1976kkvv@gmail.com',
+      ].includes(email.toLowerCase());
       state.currentUser = {
         id: isArtist
           ? '99999999-9999-4999-8999-999999999999'
@@ -295,6 +335,7 @@ export async function installSupabaseTestRoutes(
         email,
         role: isArtist ? 'artist_admin' : 'customer',
         displayName: isArtist ? 'Studio Artist' : 'Ananya Collector',
+        avatarUrl: null,
       };
       await route.fulfill({
         status: 200,
@@ -444,12 +485,24 @@ export async function installSupabaseTestRoutes(
     }
 
     if (url.pathname.endsWith('/profiles')) {
+      if ((method === 'PATCH' || method === 'POST') && state.currentUser) {
+        const body = (req.postDataJSON() ?? {}) as {
+          display_name?: string;
+          avatar_url?: string;
+        };
+        if (typeof body.display_name === 'string') {
+          state.currentUser.displayName = body.display_name;
+        }
+        if (typeof body.avatar_url === 'string') {
+          state.currentUser.avatarUrl = body.avatar_url;
+        }
+      }
       const profile = state.currentUser
         ? {
             id: state.currentUser.id,
             display_name: state.currentUser.displayName,
             email: state.currentUser.email,
-            avatar_url: null,
+            avatar_url: state.currentUser.avatarUrl ?? null,
             created_at: '2026-12-01T10:00:00Z',
             updated_at: '2026-12-01T10:00:00Z',
           }

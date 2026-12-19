@@ -11,6 +11,7 @@ import {
 import {
   AtelierLogo,
   FieldWrapper,
+  GoogleAuthButton,
   StudioButton,
   StudioInput,
   StudioNotice,
@@ -18,11 +19,13 @@ import {
 import {
   requestPasswordResetEmail,
   signInWithEmailPassword,
+  signInWithGoogleOAuth,
   signUpCustomerAccount,
   updateAccountPassword,
 } from '@atelier/supabase-client';
 import { useStudioAuth } from '../context/StudioAuthContext';
 import { requireStudioClient } from '../lib/supabase';
+import { buildAuthCallbackUrl, normalizeInternalPath } from '../lib/authRedirects';
 
 type AuthMode = 'signin' | 'signup' | 'forgot' | 'reset';
 
@@ -33,12 +36,13 @@ export const AuthPage: React.FC<{ initialMode?: AuthMode }> = ({
   const navigate = useNavigate();
   const { isAuthenticated, refreshAuth } = useStudioAuth();
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: 'error' | 'success'; message: string } | null>(
     null,
   );
 
   const searchParams = new URLSearchParams(location.search);
-  const redirectTarget = searchParams.get('redirect') || '/account';
+  const redirectTarget = normalizeInternalPath(searchParams.get('redirect') || '/account');
 
   useEffect(() => {
     setMode(initialMode);
@@ -94,10 +98,7 @@ export const AuthPage: React.FC<{ initialMode?: AuthMode }> = ({
         email: values.email,
         password: values.password,
         displayName: values.displayName,
-        emailRedirectTo:
-          typeof window !== 'undefined'
-            ? `${window.location.origin}${redirectTarget}`
-            : undefined,
+        emailRedirectTo: buildAuthCallbackUrl(redirectTarget),
       });
 
       if (res.session) {
@@ -117,12 +118,29 @@ export const AuthPage: React.FC<{ initialMode?: AuthMode }> = ({
     }
   });
 
+  const handleGoogleSignIn = async () => {
+    setFeedback(null);
+    setGoogleLoading(true);
+    try {
+      const client = requireStudioClient();
+      await signInWithGoogleOAuth(client, buildAuthCallbackUrl(redirectTarget));
+    } catch (err) {
+      setFeedback({
+        tone: 'error',
+        message:
+          err instanceof Error
+            ? err.message
+            : 'Unable to continue with Google right now.',
+      });
+      setGoogleLoading(false);
+    }
+  };
+
   const handleForgot = forgotForm.handleSubmit(async (values) => {
     setFeedback(null);
     try {
       const client = requireStudioClient();
-      const redirectTo =
-        typeof window !== 'undefined' ? `${window.location.origin}/reset-password` : '';
+      const redirectTo = buildAuthCallbackUrl('/reset-password');
       await requestPasswordResetEmail(client, values.email, redirectTo);
       setFeedback({
         tone: 'success',
@@ -210,6 +228,23 @@ export const AuthPage: React.FC<{ initialMode?: AuthMode }> = ({
           )}
 
           {feedback && <StudioNotice tone={feedback.tone} message={feedback.message} />}
+
+          {(mode === 'signin' || mode === 'signup') && (
+            <div className="space-y-4">
+              <GoogleAuthButton
+                label="Continue with Google"
+                loading={googleLoading}
+                onClick={() => void handleGoogleSignIn()}
+              />
+              <div className="relative flex items-center justify-center">
+                <span className="h-px w-full bg-[#704638]/18" aria-hidden="true" />
+                <span className="px-3 text-[10px] uppercase tracking-[0.16em] text-[#704638]/75 bg-[#F5EDE1] whitespace-nowrap">
+                  or with email
+                </span>
+                <span className="h-px w-full bg-[#704638]/18" aria-hidden="true" />
+              </div>
+            </div>
+          )}
 
           {mode === 'signin' && (
             <form onSubmit={handleSignIn} className="space-y-4">

@@ -44,7 +44,7 @@ export function isSupabaseConfigured(url?: string, anonKey?: string): boolean {
 export function createStudioSupabaseClient(
   url?: string,
   anonKey?: string,
-  options?: { storageKey?: string },
+  options?: { storageKey?: string; detectSessionInUrl?: boolean },
 ): StudioSupabaseClient {
   if (!isSupabaseConfigured(url, anonKey) || !url || !anonKey) {
     throw new StudioConfigurationError(
@@ -56,7 +56,7 @@ export function createStudioSupabaseClient(
     auth: {
       persistSession: true,
       autoRefreshToken: true,
-      detectSessionInUrl: true,
+      detectSessionInUrl: options?.detectSessionInUrl ?? true,
       flowType: 'pkce',
       storageKey: options?.storageKey,
     },

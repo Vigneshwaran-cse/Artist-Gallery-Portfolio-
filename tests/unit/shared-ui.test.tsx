@@ -1,13 +1,14 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ArtworkFrame, AtelierLogo } from '@atelier/shared-ui';
+import { ARTIST_INSTAGRAM_URL } from '@atelier/shared-types';
+import { ArtworkFrame, AtelierLogo, InstagramLink } from '@atelier/shared-ui';
 
 describe('shared-ui brand & museum framing components', () => {
   it('renders the official Atelier Noire Studio logo preserving aspect ratio', () => {
     render(<AtelierLogo size="md" />);
     const img = screen.getByAltText('Atelier Noire Studio');
-    expect(img).toHaveAttribute('src', '/brand/atelier-noire-logo.png');
+    expect(img).toHaveAttribute('src', '/brand/atelier-noire-logo.webp');
     expect(img.className).toContain('aspect-[3/1]');
     expect(img.className).toContain('object-contain');
   });
@@ -43,5 +44,14 @@ describe('shared-ui brand & museum framing components', () => {
       />,
     );
     expect(screen.getByAltText('Botanical Tulip Study')).toBeInTheDocument();
+  });
+
+  it('renders InstagramLink with the official artist Instagram profile URL and SVG icon', () => {
+    render(<InstagramLink label="Follow on Instagram" />);
+    const link = screen.getByRole('link', { name: /Follow on Instagram/i });
+    expect(link).toHaveAttribute('href', ARTIST_INSTAGRAM_URL);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link.querySelector('svg')).not.toBeNull();
   });
 });

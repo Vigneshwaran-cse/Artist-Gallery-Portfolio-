@@ -70,7 +70,7 @@ export const ArtworkViewer: React.FC<ArtworkViewerProps> = ({
   }, [artwork, onClose, handlePrev, handleNext]);
 
   const primaryPath = artwork
-    ? artwork.preview_image_path || artwork.original_image_path || ''
+    ? artwork.original_image_path || artwork.preview_image_path || ''
     : '';
 
   const galleryPaths = artwork

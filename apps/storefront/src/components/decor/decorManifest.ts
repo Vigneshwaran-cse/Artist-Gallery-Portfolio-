@@ -54,7 +54,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   // ============================================================================
   {
     id: '09_right_top_hanging_vine',
-    filename: '09_right_top_hanging_vine.png',
+    filename: '09_right_top_hanging_vine.webp',
     side: 'right',
     band: 'hero',
     natWidth: 820,
@@ -84,7 +84,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   // Left Desk Cluster (01–07)
   {
     id: '01_left_top_dried_flowers',
-    filename: '01_left_top_dried_flowers.png',
+    filename: '01_left_top_dried_flowers.webp',
     side: 'left',
     band: 'featured',
     natWidth: 700,
@@ -108,7 +108,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '02_left_binder_clips',
-    filename: '02_left_binder_clips.png',
+    filename: '02_left_binder_clips.webp',
     side: 'left',
     band: 'featured',
     natWidth: 530,
@@ -127,7 +127,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '03_left_botanical_sketch_parchment',
-    filename: '03_left_botanical_sketch_parchment.png',
+    filename: '03_left_botanical_sketch_parchment.webp',
     side: 'left',
     band: 'featured',
     natWidth: 600,
@@ -146,7 +146,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '04_left_brush_jar_and_brushes',
-    filename: '04_left_brush_jar_and_brushes.png',
+    filename: '04_left_brush_jar_and_brushes.webp',
     side: 'left',
     band: 'featured',
     natWidth: 580,
@@ -168,7 +168,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '05_left_lower_dried_flower_sprig',
-    filename: '05_left_lower_dried_flower_sprig.png',
+    filename: '05_left_lower_dried_flower_sprig.webp',
     side: 'left',
     band: 'featured',
     natWidth: 696,
@@ -189,7 +189,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '06_left_twine_spool',
-    filename: '06_left_twine_spool.png',
+    filename: '06_left_twine_spool.webp',
     side: 'left',
     band: 'featured',
     natWidth: 670,
@@ -208,7 +208,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '07_left_mandala_sketchbook',
-    filename: '07_left_mandala_sketchbook.png',
+    filename: '07_left_mandala_sketchbook.webp',
     side: 'left',
     band: 'featured',
     natWidth: 620,
@@ -229,7 +229,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   // Right Desk Cluster (10–13)
   {
     id: '10_right_paint_tube_and_torn_paper',
-    filename: '10_right_paint_tube_and_torn_paper.png',
+    filename: '10_right_paint_tube_and_torn_paper.webp',
     side: 'right',
     band: 'featured',
     natWidth: 670,
@@ -251,7 +251,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '11_right_paint_palette',
-    filename: '11_right_paint_palette.png',
+    filename: '11_right_paint_palette.webp',
     side: 'right',
     band: 'featured',
     natWidth: 700,
@@ -273,7 +273,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '12_right_botanical_leaf_parchment',
-    filename: '12_right_botanical_leaf_parchment.png',
+    filename: '12_right_botanical_leaf_parchment.webp',
     side: 'right',
     band: 'featured',
     natWidth: 760,
@@ -292,7 +292,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '13_right_pencils_sharpener_and_shavings',
-    filename: '13_right_pencils_sharpener_and_shavings.png',
+    filename: '13_right_pencils_sharpener_and_shavings.webp',
     side: 'right',
     band: 'featured',
     natWidth: 750,
@@ -315,7 +315,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   // ============================================================================
   {
     id: '08_bottom_left_pink_flower_paper',
-    filename: '08_bottom_left_pink_flower_paper.png',
+    filename: '08_bottom_left_pink_flower_paper.webp',
     side: 'left',
     band: 'journey',
     natWidth: 768,
@@ -337,7 +337,7 @@ export const STUDIO_DECOR_ITEMS: StudioDecorSpec[] = [
   },
   {
     id: '14_bottom_right_pink_paper_botanical',
-    filename: '14_bottom_right_pink_paper_botanical.png',
+    filename: '14_bottom_right_pink_paper_botanical.webp',
     side: 'right',
     band: 'journey',
     natWidth: 720,

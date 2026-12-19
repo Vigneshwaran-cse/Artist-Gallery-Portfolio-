@@ -233,3 +233,17 @@ export interface ArtworkImportManifest {
   sourceDirectory: string;
   items: ArtworkManifestItem[];
 }
+
+export const ARTIST_INSTAGRAM_URL =
+  'https://www.instagram.com/atelier_noire.studio?lqvp=MXdpOGcyMnloaWIzMg==' as const;
+
+export const ARTIST_ADMIN_EMAIL_ALLOWLIST = [
+  'saihaswitha913@gmail.com',
+  'vick1976kkvv@gmail.com',
+] as const;
+
+export function isAllowedArtistAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
+  return (ARTIST_ADMIN_EMAIL_ALLOWLIST as readonly string[]).includes(normalized);
+}

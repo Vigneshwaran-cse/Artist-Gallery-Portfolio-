@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { contactEnquirySchema } from '@atelier/shared-types';
 import {
   FieldWrapper,
+  InstagramLink,
   StudioButton,
   StudioInput,
   StudioNotice,
@@ -61,9 +62,16 @@ export const ContactFormSection: React.FC<ContactFormSectionProps> = ({
         <p className="text-sm sm:text-base text-[#704638] leading-relaxed">
           {subheading}
         </p>
-        <div className="pt-2 border-t border-[#704638]/15 text-xs text-[#704638] space-y-1.5">
+        <div className="pt-2 border-t border-[#704638]/15 text-xs text-[#704638] space-y-2">
           <p>Private studio correspondence is answered directly by email.</p>
           <p>For specific painting acquisitions or custom commissions, you may also enquire directly from any artwork page.</p>
+          <div className="pt-1">
+            <InstagramLink
+              variant="editorial"
+              label="Follow @atelier_noire.studio on Instagram"
+              className="text-xs font-medium"
+            />
+          </div>
         </div>
       </div>
 

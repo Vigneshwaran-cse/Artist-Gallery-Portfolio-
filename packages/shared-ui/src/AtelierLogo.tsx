@@ -19,7 +19,7 @@ export const AtelierLogo: React.FC<AtelierLogoProps> = ({
   variant = 'blend',
   size = 'md',
   className = '',
-  src = '/brand/atelier-noire-logo.png',
+  src = '/brand/atelier-noire-logo.webp',
 }) => {
   if (variant === 'plaque') {
     return (
@@ -29,6 +29,11 @@ export const AtelierLogo: React.FC<AtelierLogoProps> = ({
         <img
           src={src}
           alt={BRAND_NAME}
+          width={720}
+          height={240}
+          loading="eager"
+          decoding="sync"
+          {...({ fetchpriority: 'high' } as Record<string, string>)}
           className={`${SIZE_CLASSES[size]} w-auto aspect-[3/1] object-contain select-none`}
           draggable={false}
         />
@@ -40,6 +45,11 @@ export const AtelierLogo: React.FC<AtelierLogoProps> = ({
     <img
       src={src}
       alt={BRAND_NAME}
+      width={720}
+      height={240}
+      loading="eager"
+      decoding="sync"
+      {...({ fetchpriority: 'high' } as Record<string, string>)}
       className={`${SIZE_CLASSES[size]} w-auto aspect-[3/1] object-contain mix-blend-multiply select-none ${className}`}
       draggable={false}
     />

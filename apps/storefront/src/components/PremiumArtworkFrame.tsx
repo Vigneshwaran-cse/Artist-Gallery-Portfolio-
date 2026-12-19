@@ -1,9 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import type { FrameStyle } from '@atelier/shared-types';
+import { ProgressiveArtworkImage } from './ProgressiveArtworkImage';
 
 export interface PremiumArtworkFrameProps {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   frameStyle?: FrameStyle;
   imageWidth?: number | null;
@@ -68,6 +70,7 @@ const FRAME_MOLDINGS: Record<
  */
 export const PremiumArtworkFrame: React.FC<PremiumArtworkFrameProps> = ({
   src,
+  fallbackSrc,
   alt,
   frameStyle = 'classic_espresso',
   imageWidth,
@@ -101,7 +104,7 @@ export const PremiumArtworkFrame: React.FC<PremiumArtworkFrameProps> = ({
 
   // Keep mat tight so artwork commands ~78–90% of the inner opening without large blank margins
   const matPaddingClass = compactMobile
-    ? 'p-1 sm:p-2'
+    ? 'p-[2px] sm:p-2'
     : ratio > 1.25
       ? 'p-1.5 sm:p-2'
       : isHeroOrLarge
@@ -167,22 +170,23 @@ export const PremiumArtworkFrame: React.FC<PremiumArtworkFrameProps> = ({
                 style={canvasBoxStyle}
                 className={`relative border ${palette.filletTone} bg-[#FAF5EC] p-[1px] shadow-[inset_0_1.5px_5px_rgba(58,40,31,0.22)] overflow-hidden`}
               >
-                {/* 7. Uncropped Original Artwork */}
-                <motion.img
-                  src={src}
-                  alt={alt}
-                  width={imageWidth ?? undefined}
-                  height={imageHeight ?? undefined}
-                  loading={loading}
-                  {...(fetchPriority !== 'auto'
-                    ? ({ fetchpriority: fetchPriority } as Record<string, string>)
-                    : {})}
-                  sizes={sizes}
+                {/* 7. Decoded, uncropped artwork on a warm paper loading surface */}
+                <motion.div
                   animate={scaleOnHover ? { scale: hovered ? 1.022 : 1 } : undefined}
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className={`block w-full h-full object-contain select-none ${maxImageClassName}`}
-                  draggable={false}
-                />
+                  className={`absolute inset-0 ${maxImageClassName}`}
+                >
+                  <ProgressiveArtworkImage
+                    src={src}
+                    fallbackSrc={fallbackSrc}
+                    alt={alt}
+                    width={imageWidth}
+                    height={imageHeight}
+                    loading={loading}
+                    fetchPriority={fetchPriority}
+                    sizes={sizes}
+                  />
+                </motion.div>
 
                 {/* 8. Museum Glazing Specular Glare */}
                 <span

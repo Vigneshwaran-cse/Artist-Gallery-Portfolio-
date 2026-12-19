@@ -11,13 +11,19 @@ import {
   AtelierLogo,
   EditorialModal,
   FieldWrapper,
+  GoogleAuthButton,
   StudioButton,
   StudioInput,
   StudioNotice,
 } from '@atelier/shared-ui';
-import { signInWithEmailPassword, signUpCustomerAccount } from '@atelier/supabase-client';
+import {
+  signInWithEmailPassword,
+  signInWithGoogleOAuth,
+  signUpCustomerAccount,
+} from '@atelier/supabase-client';
 import { requireStudioClient } from '../lib/supabase';
 import { useStudioAuth } from '../context/StudioAuthContext';
+import { buildAuthCallbackUrl } from '../lib/authRedirects';
 
 interface AuthGateDialogProps {
   open: boolean;
@@ -38,8 +44,28 @@ export const AuthGateDialog: React.FC<AuthGateDialogProps> = ({
 }) => {
   const { refreshAuth } = useStudioAuth();
   const [tab, setTab] = useState<GateTab>('signin');
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [verificationSentTo, setVerificationSentTo] = useState<string | null>(null);
+
+  const handleGoogleSignIn = async () => {
+    setErrorMessage(null);
+    setGoogleLoading(true);
+    try {
+      const client = requireStudioClient();
+      const nextPath = artwork
+        ? `/artwork/${encodeURIComponent(artwork.slug)}?intent=order`
+        : '/commissions';
+      await signInWithGoogleOAuth(client, buildAuthCallbackUrl(nextPath));
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : 'Unable to continue with Google right now.',
+      );
+      setGoogleLoading(false);
+    }
+  };
 
   const signInForm = useForm({
     resolver: zodResolver(signInSchema),
@@ -67,18 +93,15 @@ export const AuthGateDialog: React.FC<AuthGateDialogProps> = ({
     setErrorMessage(null);
     try {
       const client = requireStudioClient();
-      const redirectTo =
-        typeof window !== 'undefined'
-          ? artwork
-            ? `${window.location.origin}/artwork/${artwork.slug}?intent=order`
-            : `${window.location.origin}/commissions`
-          : undefined;
+      const nextPath = artwork
+        ? `/artwork/${encodeURIComponent(artwork.slug)}?intent=order`
+        : '/commissions';
 
       const res = await signUpCustomerAccount(client, {
         email: values.email,
         password: values.password,
         displayName: values.displayName,
-        emailRedirectTo: redirectTo,
+        emailRedirectTo: buildAuthCallbackUrl(nextPath),
       });
 
       if (res.session) {
@@ -162,6 +185,20 @@ export const AuthGateDialog: React.FC<AuthGateDialogProps> = ({
             </div>
 
             {errorMessage && <StudioNotice tone="error" message={errorMessage} />}
+
+            <GoogleAuthButton
+              label="Continue with Google"
+              loading={googleLoading}
+              onClick={() => void handleGoogleSignIn()}
+            />
+
+            <div className="relative flex items-center justify-center">
+              <span className="h-px w-full bg-[#704638]/18" aria-hidden="true" />
+              <span className="px-3 text-[10px] uppercase tracking-[0.16em] text-[#704638]/75 bg-[#F7F1E8] whitespace-nowrap">
+                or with email
+              </span>
+              <span className="h-px w-full bg-[#704638]/18" aria-hidden="true" />
+            </div>
 
             {tab === 'signin' ? (
               <form onSubmit={handleSignIn} className="space-y-4">

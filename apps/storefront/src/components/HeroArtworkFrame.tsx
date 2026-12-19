@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ArtworkWithDetails } from '@atelier/shared-types';
-import { getArtworkImageSrc } from '../lib/supabase';
+import { getArtworkImageSrc, getArtworkThumbnailSrc } from '../lib/supabase';
 import { PremiumArtworkFrame } from './PremiumArtworkFrame';
 
 export interface HeroArtworkFrameProps {
@@ -37,7 +37,8 @@ export const HeroArtworkFrame: React.FC<HeroArtworkFrameProps> = ({
         }`}
       />
       <PremiumArtworkFrame
-        src={getArtworkImageSrc(artwork.preview_image_path || artwork.original_image_path)}
+        src={getArtworkThumbnailSrc(artwork.preview_image_path || artwork.original_image_path)}
+        fallbackSrc={getArtworkImageSrc(artwork.preview_image_path || artwork.original_image_path)}
         alt={artwork.alt_text || artwork.title}
         frameStyle={artwork.frame_style}
         imageWidth={artwork.image_width}

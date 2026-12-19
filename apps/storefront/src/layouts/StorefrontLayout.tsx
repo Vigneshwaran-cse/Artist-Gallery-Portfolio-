@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AtelierLogo, BotanicalDivider } from '@atelier/shared-ui';
+import { AtelierLogo, BotanicalDivider, InstagramLink } from '@atelier/shared-ui';
 import { useStudioAuth } from '../context/StudioAuthContext';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { GlassNavigation, STOREFRONT_NAV_ITEMS } from '../components/GlassNavigation';
@@ -95,7 +95,13 @@ export const StorefrontLayout: React.FC = () => {
                 <p className="font-serif text-xl text-[#F7F1E8] leading-snug">
                   Art made with passion. Created to be remembered.
                 </p>
-                <p className="text-xs text-[#E9DCCE]/80">Follow the artist on Instagram.</p>
+                <div className="pt-1">
+                  <InstagramLink
+                    variant="footer"
+                    label="Follow the artist on Instagram."
+                    className="text-xs"
+                  />
+                </div>
               </div>
             </div>
 

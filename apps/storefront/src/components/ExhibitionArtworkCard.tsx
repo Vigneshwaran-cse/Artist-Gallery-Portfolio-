@@ -7,7 +7,7 @@ import {
   type SupportedCurrency,
 } from '@atelier/shared-types';
 import { AvailabilityBadge } from '@atelier/shared-ui';
-import { getArtworkImageSrc } from '../lib/supabase';
+import { getArtworkImageSrc, getArtworkThumbnailSrc } from '../lib/supabase';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { ExhibitionFrame } from './ExhibitionFrame';
 
@@ -52,9 +52,9 @@ export const ExhibitionArtworkCard: React.FC<ExhibitionArtworkCardProps> = ({
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 30 });
 
   const enableTilt = !isMobile && !prefersReducedMotion;
-  const imageSrc = getArtworkImageSrc(
-    artwork.preview_image_path || artwork.original_image_path,
-  );
+  const presentationPath = artwork.preview_image_path || artwork.original_image_path;
+  const imageSrc = getArtworkThumbnailSrc(presentationPath);
+  const fallbackSrc = getArtworkImageSrc(presentationPath);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!enableTilt || !cardRef.current) return;
@@ -109,11 +109,12 @@ export const ExhibitionArtworkCard: React.FC<ExhibitionArtworkCardProps> = ({
           {/* Floating Physical Frame Directly Over Sunlit Studio Wall */}
           <div
             className={`relative w-full ${
-              compactMobile ? 'h-[216px] sm:h-auto flex items-center justify-center' : ''
+              compactMobile ? 'flex items-center justify-center' : ''
             }`}
           >
             <ExhibitionFrame
               src={imageSrc}
+              fallbackSrc={fallbackSrc}
               alt={artwork.alt_text || artwork.title}
               frameStyle={artwork.frame_style}
               imageWidth={artwork.image_width}

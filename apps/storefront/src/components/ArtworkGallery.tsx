@@ -79,7 +79,8 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
               onSelect={onSelectArtwork}
               sizeVariant="standard"
               compactMobile
-              loading={i < 4 ? 'eager' : 'lazy'}
+              loading={i < 2 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'auto'}
             />
           ))}
         </AnimatedSection>
@@ -108,6 +109,7 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
                     onSelect={onSelectArtwork}
                     sizeVariant={block.length === 1 ? 'featured' : 'medium'}
                     loading={blockIdx === 0 && i < 2 ? 'eager' : 'lazy'}
+                    fetchPriority={blockIdx === 0 && i === 0 ? 'high' : 'auto'}
                     showDescription={block.length === 1}
                   />
                 ))}
@@ -136,6 +138,7 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
                     onSelect={onSelectArtwork}
                     sizeVariant="featured"
                     loading="eager"
+                    fetchPriority="high"
                     showDescription
                   />
                 </div>
@@ -146,6 +149,7 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
                     onSelect={onSelectArtwork}
                     sizeVariant="medium"
                     loading="eager"
+                    fetchPriority="auto"
                     showDescription
                   />
                   <ExhibitionArtworkCard
@@ -154,6 +158,7 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
                     onSelect={onSelectArtwork}
                     sizeVariant="medium"
                     loading="eager"
+                    fetchPriority="auto"
                     showDescription
                   />
                 </div>

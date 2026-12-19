@@ -7,6 +7,7 @@ import { forgotPasswordSchema, signInSchema } from '@atelier/shared-types';
 import {
   AtelierLogo,
   FieldWrapper,
+  GoogleAuthButton,
   StudioButton,
   StudioInput,
   StudioNotice,
@@ -17,8 +18,10 @@ import { adminSupabase, isAdminConfigured } from '../lib/supabase';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
-  const { isAuthorizedArtist, accessDeniedReason, signInArtist } = useAdminAuth();
+  const { isAuthorizedArtist, accessDeniedReason, signInArtist, signInArtistWithGoogle } =
+    useAdminAuth();
   const [forgotMode, setForgotMode] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: 'error' | 'success'; message: string } | null>(
     null,
   );
@@ -80,7 +83,7 @@ export const AdminLoginPage: React.FC = () => {
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-no-repeat bg-[72%_bottom] lg:bg-[76%_bottom]"
-          style={{ backgroundImage: "url('/images/atelier-arch-background.png')" }}
+          style={{ backgroundImage: "url('/images/atelier-arch-background.webp')" }}
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_78%_at_30%_50%,rgba(247,236,222,0.72)_0%,rgba(239,225,208,0.28)_64%,rgba(239,225,208,0.18)_100%)]" />
         {/* Delicate static top-right sunlit botanical accent silhouette */}
@@ -114,7 +117,7 @@ export const AdminLoginPage: React.FC = () => {
             {forgotMode ? 'Studio Password Recovery' : 'Artist Sign In'}
           </h1>
           <p className="text-xs sm:text-sm font-normal text-[#54362B] leading-relaxed">
-            Restricted to the authorized Atelier Noire Studio administrator account.
+            Restricted strictly to the two designated Atelier Noire Studio administrator accounts.
           </p>
         </div>
 
@@ -213,6 +216,34 @@ export const AdminLoginPage: React.FC = () => {
             >
               Enter Artist Studio
             </StudioButton>
+
+            <div className="relative flex items-center justify-center py-0.5">
+              <span className="h-px w-full bg-[#704638]/18" aria-hidden="true" />
+              <span className="px-3 text-[10px] uppercase tracking-[0.16em] text-[#704638]/75 whitespace-nowrap">
+                or
+              </span>
+              <span className="h-px w-full bg-[#704638]/18" aria-hidden="true" />
+            </div>
+
+            <GoogleAuthButton
+              label="Continue with Google"
+              disabled={!isAdminConfigured}
+              loading={googleLoading}
+              onClick={() => {
+                setFeedback(null);
+                setGoogleLoading(true);
+                void signInArtistWithGoogle().catch((err) => {
+                  setFeedback({
+                    tone: 'error',
+                    message:
+                      err instanceof Error
+                        ? err.message
+                        : 'Unable to continue with Google.',
+                  });
+                  setGoogleLoading(false);
+                });
+              }}
+            />
           </form>
         )}
       </div>

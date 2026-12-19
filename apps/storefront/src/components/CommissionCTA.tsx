@@ -38,7 +38,7 @@ export const CommissionCTA: React.FC<CommissionCTAProps> = ({
           <AnimatedSection mode="gentle-rise" className="hidden lg:block lg:col-span-5">
             <div className="border-[5px] sm:border-[6px] border-[#704638] bg-[#F7F1E8] p-2 sm:p-3 rounded-[4px] shadow-[0_24px_48px_-14px_rgba(12,18,14,0.6)]">
               <img
-                src="/brand/floral-mood-reference.png"
+                src="/brand/floral-mood-reference.webp"
                 alt="Hand-painted studio worktable with natural light and brushes at Atelier Noire"
                 loading="lazy"
                 className="w-full h-auto object-contain block"

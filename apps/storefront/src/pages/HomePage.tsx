@@ -103,7 +103,7 @@ export const HomePage: React.FC = () => {
         studioCopy={studioCopy}
         featuredArtworks={featuredArtworks}
         totalPublishedCount={publishedArtworks.length}
-        isLoading={homepageLoading || galleryLoading}
+        isLoading={homepageLoading && featuredArtworks.length === 0}
         isInspecting={Boolean(flow.lightboxArtwork)}
       />
 
@@ -199,7 +199,7 @@ export const HomePage: React.FC = () => {
               <motion.div style={parallaxStyle as { y: number }} className="lg:col-span-5">
                 <div className="border-[5px] sm:border-[6px] border-[#704638] bg-[#F7F1E8] p-2 sm:p-3 shadow-[0_22px_42px_-14px_rgba(58,40,31,0.26)] rounded-[3px]">
                   <img
-                    src="/brand/floral-mood-reference.png"
+                    src="/brand/floral-mood-reference.webp"
                     alt="Studio worktable with paints, brushes, and handmade drawing at Atelier Noire"
                     loading="lazy"
                     className="w-full h-auto object-contain block"

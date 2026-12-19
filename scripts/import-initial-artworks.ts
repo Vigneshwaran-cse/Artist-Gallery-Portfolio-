@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 import { slugify, type ArtworkImportManifest } from '@atelier/shared-types';
+import { getArtworkThumbnailStoragePath } from '@atelier/supabase-client';
 
 const WORKSPACE_ROOT = process.cwd();
 const MANIFEST_PATH = path.join(WORKSPACE_ROOT, 'assets', 'initial-artworks', 'manifest.json');
@@ -35,6 +36,40 @@ function getContentType(filename: string): string {
   if (ext === '.jpg' || ext === '.jpeg') return 'image/jpeg';
   if (ext === '.webp') return 'image/webp';
   return 'image/png';
+}
+
+function getLocalThumbnailPath(sourceHash: string, sourceFilename: string): string {
+  const stem = path.parse(sourceFilename).name;
+  return path.join(
+    WORKSPACE_ROOT,
+    'apps',
+    'storefront',
+    'public',
+    'images',
+    'artwork-thumbnails',
+    `${sourceHash.slice(0, 12)}-${stem}.webp`,
+  );
+}
+
+async function uploadThumbnail(
+  supabase: ReturnType<typeof createClient>,
+  sourceStoragePath: string,
+  localThumbnailPath: string,
+): Promise<void> {
+  if (!fs.existsSync(localThumbnailPath)) {
+    throw new Error(
+      `WebP thumbnail missing at ${path.relative(WORKSPACE_ROOT, localThumbnailPath)}. Run "py scripts/generate-artwork-thumbnails.py" first.`,
+    );
+  }
+  const thumbnailStoragePath = getArtworkThumbnailStoragePath(sourceStoragePath);
+  if (!thumbnailStoragePath) throw new Error('Could not derive a thumbnail storage path.');
+
+  const { error } = await supabase.storage.from(ARTWORKS_BUCKET).upload(
+    thumbnailStoragePath,
+    fs.readFileSync(localThumbnailPath),
+    { contentType: 'image/webp', cacheControl: '31536000', upsert: true },
+  );
+  if (error) throw new Error(`Thumbnail upload failed: ${error.message}`);
 }
 
 async function runImport() {
@@ -83,17 +118,25 @@ async function runImport() {
       // Duplicate protection by SHA-256 source hash
       const { data: existing } = await supabase
         .from('artworks')
-        .select('id, title')
+        .select('id, title, original_image_path')
         .eq('source_hash', item.sourceHash)
         .maybeSingle();
 
+      const expectedStoragePath = `originals/${item.sourceHash.slice(0, 12)}-${item.sourceFilename}`;
+      const thumbnailSourcePath = existing?.original_image_path || expectedStoragePath;
+      await uploadThumbnail(
+        supabase,
+        thumbnailSourcePath,
+        getLocalThumbnailPath(item.sourceHash, item.sourceFilename),
+      );
+
       if (existing) {
-        console.log(`SKIP  [${i + 1}/${manifest.items.length}] ${item.sourceFilename} -> already imported (${existing.title})`);
+        console.log(`THUMB [${i + 1}/${manifest.items.length}] ${item.sourceFilename} -> optimized preview refreshed (${existing.title})`);
         skipped += 1;
         continue;
       }
 
-      const storagePath = `originals/${item.sourceHash.slice(0, 12)}-${item.sourceFilename}`;
+      const storagePath = expectedStoragePath;
       const fileBuffer = fs.readFileSync(absoluteFilePath);
 
       const { error: uploadError } = await supabase.storage

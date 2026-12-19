@@ -55,10 +55,7 @@ export const GlassNavigation: React.FC = () => {
   };
 
   return (
-    <motion.header
-      initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`sticky top-0 z-40 pt-2.5 sm:pt-3.5 pb-2 sm:pb-1.5 transition-all duration-300 ${
         scrolled
           ? 'pointer-events-auto lg:pointer-events-none bg-[#F5E6D2]/90 backdrop-blur-md border-b border-[#79563E]/12 shadow-[0_8px_22px_-12px_rgba(56,36,25,0.16)] lg:bg-transparent lg:backdrop-blur-none lg:border-b-0 lg:shadow-none'
@@ -218,6 +215,6 @@ export const GlassNavigation: React.FC = () => {
           </>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };

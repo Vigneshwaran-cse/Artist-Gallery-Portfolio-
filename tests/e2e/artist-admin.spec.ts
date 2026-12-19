@@ -9,17 +9,28 @@ const ADMIN_URL = process.env.E2E_ISOLATED
   : 'http://localhost:5174';
 
 test.describe('Atelier Noire Studio — Private Artist Admin E2E', () => {
-  test('blocks customer accounts from entering artist studio', async ({ page }) => {
+  test('blocks customer and non-allowlisted accounts from entering artist studio', async ({
+    page,
+  }) => {
     const state = createInitialMockState();
     await installSupabaseTestRoutes(page, state);
 
     await page.goto(`${ADMIN_URL}/login`, { waitUntil: 'networkidle' });
     await expect(page.locator('img[alt="Atelier Noire Studio"]')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Continue with Google/i })).toBeVisible();
 
     await page.locator('#admin-login-email').fill('customer@example.com');
     await page.locator('#admin-login-password').fill('CustomerPass123');
     await page.getByRole('button', { name: /Enter Artist Studio/i }).click();
 
+    await expect(
+      page.getByText(/does not hold studio management privileges/i),
+    ).toBeVisible();
+
+    // Even generic artist emails outside the 2-admin allowlist are strictly rejected
+    await page.locator('#admin-login-email').fill('artist@ateliernoire.studio');
+    await page.locator('#admin-login-password').fill('GenericArtistPass123');
+    await page.getByRole('button', { name: /Enter Artist Studio/i }).click();
     await expect(
       page.getByText(/does not hold studio management privileges/i),
     ).toBeVisible();
@@ -33,8 +44,8 @@ test.describe('Atelier Noire Studio — Private Artist Admin E2E', () => {
     await installSupabaseTestRoutes(page, state);
 
     await page.goto(`${ADMIN_URL}/login`, { waitUntil: 'networkidle' });
-    await page.locator('#admin-login-email').fill('artist@ateliernoire.studio');
-    await page.locator('#admin-login-password').fill('ArtistSecretPass123');
+    await page.locator('#admin-login-email').fill('saihaswitha913@gmail.com');
+    await page.locator('#admin-login-password').fill('MockTestPass123');
     await page.getByRole('button', { name: /Enter Artist Studio/i }).click();
 
     await expect(page.getByRole('heading', { name: 'Studio Overview' })).toBeVisible();

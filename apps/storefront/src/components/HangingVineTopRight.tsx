@@ -129,7 +129,7 @@ export const HangingVineTopRight: React.FC<HangingVineTopRightProps> = ({ classN
           <div
             className="w-full h-full"
             style={{
-              backgroundImage: "url('/images/botanical/stem-vine-1.png')",
+              backgroundImage: "url('/images/botanical/stem-vine-1.webp')",
               backgroundSize: '100% 100%',
               backgroundRepeat: 'no-repeat',
               filter: 'drop-shadow(3px 5px 5px rgba(48, 30, 18, 0.18))',
@@ -153,7 +153,7 @@ export const HangingVineTopRight: React.FC<HangingVineTopRightProps> = ({ classN
           <div
             className="w-full h-full"
             style={{
-              backgroundImage: "url('/images/botanical/stem-vine-1.png')",
+              backgroundImage: "url('/images/botanical/stem-vine-1.webp')",
               backgroundSize: '100% 100%',
               backgroundRepeat: 'no-repeat',
               filter: 'drop-shadow(4px 6px 6px rgba(48, 30, 18, 0.18))',
@@ -177,7 +177,7 @@ export const HangingVineTopRight: React.FC<HangingVineTopRightProps> = ({ classN
           <div
             className="w-full h-full"
             style={{
-              backgroundImage: "url('/images/botanical/stem-vine-2.png')",
+              backgroundImage: "url('/images/botanical/stem-vine-2.webp')",
               backgroundSize: '100% 100%',
               backgroundRepeat: 'no-repeat',
               filter: 'drop-shadow(4px 6px 6px rgba(48, 30, 18, 0.18))',

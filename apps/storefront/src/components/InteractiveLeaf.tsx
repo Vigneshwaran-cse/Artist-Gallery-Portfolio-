@@ -35,37 +35,37 @@ const LEAF_SPRITE_META: Record<
   { src: string; aspect: number; pivotX: number; pivotY: number }
 > = {
   pothos_variegated: {
-    src: '/images/botanical/leaf-pothos-variegated.png',
+    src: '/images/botanical/leaf-pothos-variegated.webp',
     aspect: 227 / 252,
     pivotX: 4,
     pivotY: 87,
   },
   pothos_fresh: {
-    src: '/images/botanical/leaf-pothos-fresh.png',
+    src: '/images/botanical/leaf-pothos-fresh.webp',
     aspect: 197 / 244,
     pivotX: 4,
     pivotY: 84,
   },
   ficus_deep: {
-    src: '/images/botanical/leaf-ficus-deep.png',
+    src: '/images/botanical/leaf-ficus-deep.webp',
     aspect: 220 / 254,
     pivotX: 4,
     pivotY: 96,
   },
   ficus_sunlit: {
-    src: '/images/botanical/leaf-ficus-sunlit.png',
+    src: '/images/botanical/leaf-ficus-sunlit.webp',
     aspect: 205 / 252,
     pivotX: 4,
     pivotY: 96,
   },
   ivy_1: {
-    src: '/images/botanical/leaf-ivy-1.png',
+    src: '/images/botanical/leaf-ivy-1.webp',
     aspect: 218 / 225,
     pivotX: 15,
     pivotY: 94,
   },
   ivy_2: {
-    src: '/images/botanical/leaf-ivy-2.png',
+    src: '/images/botanical/leaf-ivy-2.webp',
     aspect: 209 / 217,
     pivotX: 78,
     pivotY: 5,

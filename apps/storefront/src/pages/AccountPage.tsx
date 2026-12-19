@@ -130,7 +130,19 @@ export const AccountPage: React.FC = () => {
             <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#3A281F]">
               Your Collection of Requests
             </h1>
-            <p className="text-sm text-[#704638]">{email}</p>
+            <div className="flex items-center gap-2.5">
+              {profile?.avatar_url && (
+                <img
+                  src={profile.avatar_url}
+                  alt={profile.display_name ?? email ?? 'Collector avatar'}
+                  referrerPolicy="no-referrer"
+                  className="h-7 w-7 rounded-full object-cover border border-[#704638]/25"
+                />
+              )}
+              <p className="text-sm text-[#704638]">
+                {profile?.display_name ? `${profile.display_name} · ${email}` : email}
+              </p>
+            </div>
           </div>
 
           <StudioButton variant="secondary" size="sm" onClick={() => void signOut()}>

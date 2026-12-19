@@ -1,7 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { isAllowedArtistAdminEmail } from '@atelier/shared-types';
 import {
   fetchCurrentUserContext,
   signInWithEmailPassword,
+  signInWithGoogleOAuth,
   signOutAccount,
   verifyServerArtistAdmin,
 } from '@atelier/supabase-client';
@@ -15,6 +17,7 @@ interface AdminAuthState {
   isLoading: boolean;
   accessDeniedReason: string | null;
   signInArtist: (email: string, password: string) => Promise<void>;
+  signInArtistWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -26,6 +29,7 @@ const AdminAuthContext = createContext<AdminAuthState>({
   isLoading: false,
   accessDeniedReason: null,
   signInArtist: async () => {},
+  signInArtistWithGoogle: async () => {},
   signOut: async () => {},
 });
 
@@ -54,7 +58,9 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         return;
       }
 
-      const isAdmin = await verifyServerArtistAdmin(adminSupabase);
+      const isAdmin =
+        isAllowedArtistAdminEmail(ctx.email) &&
+        (await verifyServerArtistAdmin(adminSupabase));
       if (!isAdmin) {
         await signOutAccount(adminSupabase);
         setUserId(null);
@@ -62,7 +68,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setDisplayName(null);
         setIsAuthorizedArtist(false);
         setAccessDeniedReason(
-          'Access restricted: This workspace is reserved exclusively for the authorized Atelier Noire Studio artist account.',
+          'Access restricted: This workspace is reserved exclusively for authorized Atelier Noire Studio administrator accounts.',
         );
       } else {
         setAccessDeniedReason(null);
@@ -99,6 +105,11 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         throw new Error('Studio connection settings are not configured.');
       }
       setAccessDeniedReason(null);
+      if (!isAllowedArtistAdminEmail(artistEmail)) {
+        throw new Error(
+          'This account does not hold studio management privileges. Customer accounts cannot enter the artist workspace.',
+        );
+      }
       await signInWithEmailPassword(adminSupabase, artistEmail, password);
       const isAdmin = await verifyServerArtistAdmin(adminSupabase);
       if (!isAdmin) {
@@ -111,6 +122,16 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     },
     [evaluateSession],
   );
+
+  const signInArtistWithGoogle = useCallback(async () => {
+    if (!adminSupabase) {
+      throw new Error('Studio connection settings are not configured.');
+    }
+    setAccessDeniedReason(null);
+    const redirectTo =
+      typeof window !== 'undefined' ? `${window.location.origin}/login` : '';
+    await signInWithGoogleOAuth(adminSupabase, redirectTo);
+  }, []);
 
   const signOut = useCallback(async () => {
     if (!adminSupabase) return;
@@ -131,6 +152,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         isLoading,
         accessDeniedReason,
         signInArtist,
+        signInArtistWithGoogle,
         signOut,
       }}
     >

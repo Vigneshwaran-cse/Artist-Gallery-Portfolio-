@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ARTIST_ADMIN_EMAIL_ALLOWLIST,
   artworkPublishValidationSchema,
   commissionRequestSchema,
   contactEnquirySchema,
   formatArtworkPrice,
+  isAllowedArtistAdminEmail,
   orderRequestSchema,
   slugify,
 } from '@atelier/shared-types';
@@ -156,5 +158,18 @@ describe('shared-types validation schemas & formatters', () => {
     expect(formatArtworkPrice(null, true, 'INR')).toBe('Price on Request');
     expect(formatArtworkPrice(8500, false, 'INR')).toContain('8,500');
     expect(slugify('Crimson Lotus — Study #1!')).toBe('crimson-lotus-study-1');
+  });
+
+  it('enforces strict two-email allowlist for studio administrators', () => {
+    expect(ARTIST_ADMIN_EMAIL_ALLOWLIST).toEqual([
+      'saihaswitha913@gmail.com',
+      'vick1976kkvv@gmail.com',
+    ]);
+    expect(isAllowedArtistAdminEmail('saihaswitha913@gmail.com')).toBe(true);
+    expect(isAllowedArtistAdminEmail('  VICK1976KKVV@GMAIL.COM ')).toBe(true);
+    expect(isAllowedArtistAdminEmail('artist@ateliernoire.studio')).toBe(false);
+    expect(isAllowedArtistAdminEmail('customer@gmail.com')).toBe(false);
+    expect(isAllowedArtistAdminEmail(null)).toBe(false);
+    expect(isAllowedArtistAdminEmail('')).toBe(false);
   });
 });

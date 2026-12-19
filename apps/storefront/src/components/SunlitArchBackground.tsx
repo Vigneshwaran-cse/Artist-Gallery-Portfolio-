@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -42,18 +41,15 @@ export const SunlitArchBackground: React.FC<SunlitArchBackgroundProps> = ({ sect
   }, [isMobile, prefersReducedMotion, sectionRef]);
 
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      initial={prefersReducedMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.7 }}
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#EFE1D0]"
     >
-      {/* True-aspect sunlit plaster interior & sculpted arch — positioned to frame right artwork stack */}
+      {/* Preloaded 41 KB WebP architectural arch interior — renders cleanly with zero scanline cutoff */}
       <div
         ref={backdropParallaxRef}
         className="absolute -inset-x-[1%] -top-[3%] -bottom-[5%] will-change-transform bg-cover bg-no-repeat bg-[72%_bottom] lg:bg-[78%_bottom]"
-        style={{ backgroundImage: "url('/images/atelier-arch-background.png')" }}
+        style={{ backgroundImage: "url('/images/atelier-arch-background.webp')" }}
       />
 
       {/* Gentle warm ivory atmospheric veil behind left typography only so heavy espresso headline stays razor-sharp */}
@@ -64,6 +60,6 @@ export const SunlitArchBackground: React.FC<SunlitArchBackgroundProps> = ({ sect
 
       {/* Seamless floor-to-plaster transition into the lower exhibition collections */}
       <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-b from-transparent via-[#EFE1D0]/48 to-[#EFE1D0]/40" />
-    </motion.div>
+    </div>
   );
 };

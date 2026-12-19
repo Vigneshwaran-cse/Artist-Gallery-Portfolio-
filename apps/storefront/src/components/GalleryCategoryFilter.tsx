@@ -10,10 +10,11 @@ import type {
 } from '@atelier/shared-types';
 import type { ArtworkSortOption } from '@atelier/supabase-client';
 import { StudioInput, StudioSelect } from '@atelier/shared-ui';
-import { getArtworkImageSrc } from '../lib/supabase';
+import { getArtworkImageSrc, getArtworkThumbnailSrc } from '../lib/supabase';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { AnimatedSection } from './AnimatedSection';
 import { DecorativeCanvas } from './decor/DecorativeCanvas';
+import { ProgressiveArtworkImage } from './ProgressiveArtworkImage';
 
 interface CategoryShowcaseCardItem {
   category: Category;
@@ -126,18 +127,28 @@ export const GalleryCategoryFilter: React.FC<GalleryCategoryFilterProps> = (prop
                   >
                     {/* Upper Artwork Showcase Image */}
                     {representative ? (
-                      <div className="w-full rounded-lg bg-white p-1.5 border border-[#704638]/12 shadow-inner overflow-hidden flex items-center justify-center aspect-[4/4.6]">
-                        <img
-                          src={getArtworkImageSrc(
-                            representative.preview_image_path ||
-                              representative.original_image_path,
+                      <div
+                        style={{
+                          aspectRatio:
+                            representative.image_width && representative.image_height
+                              ? `${representative.image_width} / ${representative.image_height}`
+                              : '4 / 4.6',
+                        }}
+                        className="w-full rounded-lg bg-[#F4EADD] p-1 border border-[#704638]/12 shadow-inner overflow-hidden"
+                      >
+                        <ProgressiveArtworkImage
+                          src={getArtworkThumbnailSrc(
+                            representative.preview_image_path || representative.original_image_path,
+                          )}
+                          fallbackSrc={getArtworkImageSrc(
+                            representative.preview_image_path || representative.original_image_path,
                           )}
                           alt={representative.alt_text || representative.title}
                           width={representative.image_width ?? undefined}
                           height={representative.image_height ?? undefined}
-                          loading="eager"
-                          decoding="async"
-                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          fetchPriority={idx === 0 ? 'high' : 'auto'}
+                          className="transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : (

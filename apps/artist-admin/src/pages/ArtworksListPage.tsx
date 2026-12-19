@@ -94,7 +94,11 @@ export const ArtworksListPage: React.FC = () => {
   const [bulkConfirm, setBulkConfirm] = useState<BulkConfirmState | null>(null);
   const [bulkBusy, setBulkBusy] = useState(false);
 
-  const { data: artworks = [], isLoading } = useAllArtworksAdmin();
+  const {
+    data: artworks = [],
+    isLoading,
+    error: artworksError,
+  } = useAllArtworksAdmin();
   const { data: categories = [] } = useAllCategoriesAdmin();
   const { data: studioCopy } = useStudioCopyAdmin();
   const syncCatalog = useAdminCatalogSync();
@@ -479,6 +483,18 @@ export const ArtworksListPage: React.FC = () => {
           <PlusCircle className="h-4 w-4" /> Upload Artwork
         </Link>
       </header>
+
+      {artworksError && (
+        <StudioNotice
+          tone="error"
+          title="Unable to load studio artworks"
+          message={
+            artworksError instanceof Error
+              ? artworksError.message
+              : 'Failed to load artworks.'
+          }
+        />
+      )}
 
       {actionNotice && (
         <StudioNotice tone={actionNotice.tone} message={actionNotice.message} />

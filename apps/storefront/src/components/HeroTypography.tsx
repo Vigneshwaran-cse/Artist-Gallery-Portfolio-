@@ -1,8 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowRight, Feather, Heart, Layers } from 'lucide-react';
 import type { StudioCopyContent } from '@atelier/shared-types';
-import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { MagneticButton } from './MagneticButton';
 
 export interface HeroTypographyProps {
@@ -44,8 +42,6 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
   studioCopy,
   totalPublishedCount,
 }) => {
-  const { prefersReducedMotion } = useResponsiveExhibition();
-
   const displayEyebrow =
     studioCopy?.hero_eyebrow && studioCopy.hero_eyebrow.trim().toUpperCase() !== 'ATELIER NOIRE'
       ? studioCopy.hero_eyebrow
@@ -55,51 +51,23 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
 
   return (
     <div className="lg:col-span-5 space-y-3 sm:space-y-6 order-1">
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.55, delay: 0.08 }}
-        className="flex items-center gap-3"
-      >
+      <div className="flex items-center gap-3">
         <p className="text-[11px] sm:text-[13px] lg:text-[13.5px] uppercase tracking-[0.22em] text-[#9A4F38] font-semibold">
           {displayEyebrow}
         </p>
         <span className="h-[1.5px] w-8 sm:w-10 bg-[#A85F48]/55" aria-hidden="true" />
-      </motion.div>
+      </div>
 
-      <motion.h1
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: prefersReducedMotion ? 0 : 0.68,
-          delay: 0.16,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="font-serif text-[clamp(1.68rem,6.7vw,2.28rem)] sm:text-[3.05rem] lg:text-[2.5rem] xl:text-[clamp(2.7rem,3.05vw,3.18rem)] font-bold text-[#382419] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em]"
-      >
+      <h1 className="font-serif text-[clamp(1.68rem,6.7vw,2.28rem)] sm:text-[3.05rem] lg:text-[2.5rem] xl:text-[clamp(2.7rem,3.05vw,3.18rem)] font-bold text-[#382419] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em]">
         {renderEditorialHeadline(displayHeadline)}
-      </motion.h1>
+      </h1>
 
-      <motion.p
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: prefersReducedMotion ? 0 : 0.62,
-          delay: 0.28,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="text-[13.5px] sm:text-[16.5px] font-normal text-[#4E3426] leading-[1.55] sm:leading-relaxed max-w-lg whitespace-pre-line"
-      >
+      <p className="text-[13.5px] sm:text-[16.5px] font-normal text-[#4E3426] leading-[1.55] sm:leading-relaxed max-w-lg whitespace-pre-line">
         {studioCopy?.hero_subheadline ??
           'Every piece here is a story, drawn with emotion and intention. Discover a collection of handmade drawings, portraits, and expressive illustrations crafted by hand.'}
-      </motion.p>
+      </p>
 
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.58, delay: 0.38 }}
-        className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-0.5 sm:pt-1"
-      >
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-0.5 sm:pt-1">
         <MagneticButton
           to="/gallery"
           variant="primary"
@@ -114,14 +82,9 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
         >
           About the Artist
         </MagneticButton>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.58, delay: 0.48 }}
-        className="pt-2.5 sm:pt-4 grid grid-cols-3 gap-2 sm:gap-5 max-w-md border-t border-[#79563E]/20"
-      >
+      <div className="pt-2.5 sm:pt-4 grid grid-cols-3 gap-2 sm:gap-5 max-w-md border-t border-[#79563E]/20">
         <div className="flex items-start gap-1.5 sm:gap-2 pt-2 sm:pt-3">
           <Feather className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#A85F48] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
@@ -149,7 +112,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
             <p className="text-[10.5px] sm:text-[11px] font-normal text-[#79563E] mt-1">with Passion</p>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StudioSpinner } from '@atelier/shared-ui';
 import { StudioAuthProvider } from './context/StudioAuthContext';
+import { hydrateAndPrefetchStorefrontCatalog } from './hooks/useStudioQueries';
 import { StorefrontLayout } from './layouts/StorefrontLayout';
 import { HomePage } from './pages/HomePage';
 
@@ -24,6 +25,9 @@ const ContactPage = lazy(() =>
 const AuthPage = lazy(() =>
   import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })),
 );
+const AuthCallbackPage = lazy(() =>
+  import('./pages/AuthCallbackPage').then((m) => ({ default: m.AuthCallbackPage })),
+);
 const AccountPage = lazy(() =>
   import('./pages/AccountPage').then((m) => ({ default: m.AccountPage })),
 );
@@ -36,6 +40,8 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+hydrateAndPrefetchStorefrontCatalog(queryClient);
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -102,6 +108,7 @@ export const App: React.FC = () => (
                 <Route path="/commissions" element={<CommissionsPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/auth" element={<AuthPage initialMode="signin" />} />
+                <Route path="/auth/callback" element={<AuthCallbackPage />} />
                 <Route path="/signin" element={<AuthPage initialMode="signin" />} />
                 <Route path="/signup" element={<AuthPage initialMode="signup" />} />
                 <Route path="/forgot-password" element={<AuthPage initialMode="forgot" />} />

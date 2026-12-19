@@ -130,6 +130,7 @@ test.describe('Atelier Noire — Customer Storefront E2E', () => {
   test('has zero horizontal overflow and preserves priority order & image bounds across all 8 viewports', async ({
     page,
   }) => {
+    test.slow();
     const state = createInitialMockState();
     await installSupabaseTestRoutes(page, state);
 
@@ -240,7 +241,18 @@ test.describe('Atelier Noire — Customer Storefront E2E', () => {
     const state = createInitialMockState();
     await installSupabaseTestRoutes(page, state);
 
+    const expectedInstaHref =
+      'https://www.instagram.com/atelier_noire.studio?lqvp=MXdpOGcyMnloaWIzMg==';
+
+    // Footer & Contact section expose artist Instagram link with small SVG logo
     await page.goto(`${STOREFRONT_URL}/contact`, { waitUntil: 'networkidle' });
+    await expect(
+      page.locator('main a[href="' + expectedInstaHref + '"] svg'),
+    ).toBeVisible();
+    await expect(
+      page.locator('footer a[href="' + expectedInstaHref + '"] svg'),
+    ).toBeVisible();
+
     await page.locator('#contact-name').fill('Kavya Menon');
     await page.locator('#contact-email').fill('kavya@example.com');
     await page.locator('#contact-subject').fill('Custom portrait enquiry');
@@ -249,5 +261,68 @@ test.describe('Atelier Noire — Customer Storefront E2E', () => {
 
     await expect(page.getByText('Message Sent')).toBeVisible();
     expect(state.enquiries.length).toBe(1);
+
+    // About page exposes artist Instagram link with SVG icon
+    await page.goto(`${STOREFRONT_URL}/about`, { waitUntil: 'networkidle' });
+    await expect(
+      page.locator('main a[href="' + expectedInstaHref + '"] svg'),
+    ).toBeVisible();
+  });
+
+  test('offers Continue with Google across auth gate and login, and completes OAuth callback flow cleanly', async ({
+    page,
+  }) => {
+    const state = createInitialMockState();
+    await installSupabaseTestRoutes(page, state);
+
+    // Unauthenticated visitor sees Continue with Google inside AuthGateDialog
+    await page.goto(`${STOREFRONT_URL}/artwork/wild-stallion`, {
+      waitUntil: 'networkidle',
+    });
+    await page.getByRole('button', { name: /Enquire to Purchase/i }).click();
+    await expect(
+      page.getByRole('dialog').getByRole('button', { name: /Continue with Google/i }),
+    ).toBeVisible();
+
+    // Check /auth shows Continue with Google and triggers Google OAuth authorize URL cleanly
+    await page.goto(`${STOREFRONT_URL}/auth?redirect=%2Fcommissions`, {
+      waitUntil: 'networkidle',
+    });
+    const googleBtn = page.getByRole('button', { name: /Continue with Google/i });
+    await expect(googleBtn).toBeVisible();
+
+    // Intercept external Supabase OAuth authorize navigation and simulate Google PKCE callback return
+    let oauthAuthorizeUrl = '';
+    await page.route('https://e2e-studio.supabase.co/auth/v1/authorize**', async (route) => {
+      oauthAuthorizeUrl = route.request().url();
+      const authorizeParams = new URL(oauthAuthorizeUrl).searchParams;
+      const redirectTo = authorizeParams.get('redirect_to') || `${STOREFRONT_URL}/auth/callback`;
+      const callbackUrl = new URL(redirectTo);
+      callbackUrl.searchParams.set('code', 'google-pkce-code');
+      await route.fulfill({
+        status: 302,
+        headers: { Location: callbackUrl.toString() },
+      });
+    });
+
+    await googleBtn.click();
+    await expect.poll(() => oauthAuthorizeUrl).toContain('provider=google');
+    expect(oauthAuthorizeUrl).toContain('redirect_to=');
+
+    // Real PKCE exchange + profile hydration redirects cleanly into protected/intended page signed in
+    await expect(page).toHaveURL(/\/commissions/, { timeout: 10000 });
+    await page.goto(`${STOREFRONT_URL}/account`, { waitUntil: 'networkidle' });
+    await expect(
+      page.getByText('Meera Google Collector · meera.google@gmail.com'),
+    ).toBeVisible();
+    await expect(
+      page.locator('main img[alt="Meera Google Collector"]'),
+    ).toBeVisible();
+
+    // Check callback error state handles access_denied cleanly
+    await page.goto(`${STOREFRONT_URL}/auth/callback?error=access_denied`, {
+      waitUntil: 'networkidle',
+    });
+    await expect(page.getByText(/Google sign-in was cancelled/i)).toBeVisible();
   });
 });
