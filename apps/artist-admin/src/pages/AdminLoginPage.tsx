@@ -75,19 +75,45 @@ export const AdminLoginPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#F7F1E8] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-md bg-[#F3EBDD] border border-[#704638]/25 p-7 sm:p-10 rounded-[2px] shadow-[0_24px_50px_-24px_rgba(58,40,31,0.28)] space-y-6">
+    <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-8 overflow-hidden bg-[#EFE1D0]">
+      {/* Architectural sunlit plaster + arch backdrop matching Customer Storefront */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-no-repeat bg-[72%_bottom] lg:bg-[76%_bottom]"
+          style={{ backgroundImage: "url('/images/atelier-arch-background.png')" }}
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_78%_at_30%_50%,rgba(247,236,222,0.72)_0%,rgba(239,225,208,0.28)_64%,rgba(239,225,208,0.18)_100%)]" />
+        {/* Delicate static top-right sunlit botanical accent silhouette */}
+        <svg
+          viewBox="0 0 280 280"
+          className="hidden sm:block absolute top-0 right-0 w-56 lg:w-72 opacity-80"
+        >
+          <path
+            d="M242 -6 C230 56 206 112 186 168"
+            fill="none"
+            stroke="#4C6425"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <ellipse cx="212" cy="48" rx="14" ry="26" transform="rotate(-24 212 48)" fill="#6C8C34" fillOpacity="0.82" />
+          <ellipse cx="235" cy="94" rx="13" ry="24" transform="rotate(28 235 94)" fill="#527024" fillOpacity="0.78" />
+          <ellipse cx="195" cy="118" rx="12" ry="22" transform="rotate(-38 195 118)" fill="#85A740" fillOpacity="0.78" />
+          <ellipse cx="204" cy="162" rx="10" ry="18" transform="rotate(14 204 162)" fill="#779837" fillOpacity="0.76" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 w-full max-w-md studio-glass-strong p-7 sm:p-10 rounded-2xl space-y-6">
         <div className="text-center space-y-3">
           <div className="flex justify-center">
-            <AtelierLogo size="md" />
+            <AtelierLogo variant="blend" size="md" />
           </div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
+          <div className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
             <ShieldCheck className="h-3.5 w-3.5" /> Private Artist Studio
           </div>
-          <h1 className="font-serif text-3xl font-medium text-[#3A281F]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14] leading-tight">
             {forgotMode ? 'Studio Password Recovery' : 'Artist Sign In'}
           </h1>
-          <p className="text-xs text-[#704638] leading-relaxed">
+          <p className="text-xs sm:text-sm font-normal text-[#54362B] leading-relaxed">
             Restricted to the authorized Atelier Noire Studio administrator account.
           </p>
         </div>

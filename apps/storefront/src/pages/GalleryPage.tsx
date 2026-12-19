@@ -104,20 +104,20 @@ export const GalleryPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#EFE1D0]/35 py-10 sm:py-16 min-h-[75vh]">
+    <div className="bg-[#EFE1D0]/35 py-7 sm:py-16 min-h-[75vh]">
       <div className="studio-container">
         {/* Editorial Exhibition Header */}
-        <AnimatedSection mode="headline-reveal" className="max-w-3xl space-y-3 mb-8 sm:mb-12">
+        <AnimatedSection mode="headline-reveal" className="max-w-3xl space-y-2.5 sm:space-y-3 mb-5 sm:mb-12">
           <div className="flex items-center gap-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#A85F48]">
               Handmade Art
             </p>
             <span className="h-px w-8 bg-[#A85F48]/45" aria-hidden="true" />
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#3A281F]">
+          <h1 className="font-serif text-[clamp(1.9rem,7vw,2.5rem)] sm:text-5xl font-medium text-[#3A281F]">
             Explore the Gallery
           </h1>
-          <p className="text-sm sm:text-base text-[#704638] leading-relaxed">
+          <p className="text-[13.5px] sm:text-base text-[#704638] leading-relaxed">
             Discover pencil portraits, favourite characters, animal drawings, flowers, and peaceful
             moments drawn by hand. Select any framed piece to take a closer look or enquire to make
             it yours.
@@ -125,7 +125,7 @@ export const GalleryPage: React.FC = () => {
         </AnimatedSection>
 
         {/* Glass Pill Category Filter & Search Controls */}
-        <div className="mb-8 sm:mb-10">
+        <div className="mb-6 sm:mb-10">
           <GalleryCategoryFilter
             mode="toolbar"
             categories={categories}

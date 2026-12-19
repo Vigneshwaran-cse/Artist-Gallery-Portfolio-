@@ -106,7 +106,7 @@ const CommissionRequestCard: React.FC<{
   };
 
   return (
-    <article className="bg-[#F3EBDD]/75 border border-[#704638]/20 p-5 sm:p-6 rounded-[2px] space-y-4">
+    <article className="studio-glass-strong p-5 sm:p-6 rounded-2xl space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="text-[11px] uppercase tracking-[0.14em] text-[#A85F48]">
@@ -228,11 +228,14 @@ export const CommissionsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-[#704638]/18 pb-6">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-          Bespoke Requests
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+      <header className="border-b border-[#704638]/18 pb-6 space-y-1.5">
+        <div className="flex items-center gap-3">
+          <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+            Bespoke Requests
+          </p>
+          <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+        </div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
           Commission Management
         </h1>
       </header>
@@ -245,10 +248,10 @@ export const CommissionsPage: React.FC = () => {
             key={s}
             type="button"
             onClick={() => setFilterStatus(s)}
-            className={`px-3.5 py-1.5 text-xs uppercase tracking-[0.12em] rounded-[2px] border ${
+            className={`px-4 py-1.5 text-xs uppercase tracking-[0.12em] rounded-full border transition-all ${
               filterStatus === s
-                ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F]'
-                : 'bg-[#F3EBDD] text-[#3A281F] border-[#704638]/25'
+                ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F] shadow-sm'
+                : 'studio-glass text-[#3A281F] hover:text-[#A85F48]'
             }`}
           >
             {s === 'all' ? 'All' : s}

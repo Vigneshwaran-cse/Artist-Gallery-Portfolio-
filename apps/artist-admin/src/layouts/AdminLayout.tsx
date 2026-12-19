@@ -59,10 +59,10 @@ export const AdminLayout: React.FC = () => {
             end={item.end}
             onClick={onNavigate}
             className={({ isActive }) =>
-              `flex items-center justify-between px-3.5 py-2.5 text-sm rounded-[2px] border transition-colors ${
+              `flex items-center justify-between px-4 py-2.5 text-sm rounded-full border transition-all ${
                 isActive
-                  ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F]'
-                  : 'text-[#3A281F] border-transparent hover:bg-[#E9DCCE]/70'
+                  ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F] shadow-[0_8px_18px_-8px_rgba(58,40,31,0.45)]'
+                  : 'text-[#3A281F] border-transparent hover:bg-[#F7F1E8]/75 hover:border-[#704638]/15'
               }`
             }
           >
@@ -82,79 +82,92 @@ export const AdminLayout: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F7F1E8] text-[#3A281F]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-[#F3EBDD] border-r border-[#704638]/18">
-        <div className="px-5 py-6 border-b border-[#704638]/15 space-y-2">
-          <Link to="/" className="block">
-            <AtelierLogo size="sm" />
-          </Link>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-            Artist Studio Workspace
-          </p>
-        </div>
+    <div className="relative min-h-screen flex bg-[#EFE1D0] text-[#3A281F]">
+      {/* Sunlit Warm Cream Plaster Backdrop matching Storefront */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 studio-plaster-wall opacity-95" />
+        <div className="absolute inset-0 bg-[radial-gradient(62%_48%_at_82%_14%,rgba(255,250,240,0.42)_0%,transparent_72%),radial-gradient(48%_44%_at_18%_76%,rgba(216,182,165,0.18)_0%,transparent_74%)]" />
+      </div>
 
-        <div className="flex-1 overflow-y-auto px-3 py-5">{renderLinks()}</div>
-
-        <div className="p-4 border-t border-[#704638]/15 space-y-3">
-          <a
-            href={storefrontPublicUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between px-3 py-2 text-xs uppercase tracking-[0.12em] border border-[#704638]/30 bg-[#F7F1E8] text-[#3A281F] hover:border-[#A85F48] rounded-[2px] transition-colors"
-          >
-            <span>View Public Gallery</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-[#3A281F] truncate">{displayName}</p>
-              <p className="text-[11px] text-[#704638] truncate">{email}</p>
+      {/* Floating Frosted Glass Desktop Sidebar */}
+      <aside className="hidden lg:flex lg:w-[296px] lg:flex-col lg:fixed lg:inset-y-0 lg:p-4 z-20">
+        <div className="flex-1 flex flex-col studio-glass-strong rounded-2xl overflow-hidden">
+          <div className="px-5 py-6 border-b border-[#704638]/12 space-y-2.5">
+            <Link to="/" className="block">
+              <AtelierLogo variant="blend" size="sm" />
+            </Link>
+            <div className="flex items-center gap-2">
+              <span className="h-[1.5px] w-5 bg-[#A85F48]/60" aria-hidden="true" />
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+                Artist Studio
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => void signOut()}
-              title="Sign Out"
-              aria-label="Sign Out"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#704638]/25 text-[#704638] hover:bg-[#E9DCCE] hover:text-[#3A281F]"
+          </div>
+
+          <div className="flex-1 overflow-y-auto px-3.5 py-5">{renderLinks()}</div>
+
+          <div className="p-4 border-t border-[#704638]/12 space-y-3 bg-[#F7EBDC]/35">
+            <a
+              href={storefrontPublicUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between px-4 py-2 text-xs uppercase tracking-[0.12em] border border-[#704638]/25 bg-[#F7F1E8]/85 text-[#3A281F] hover:border-[#A85F48] hover:text-[#A85F48] rounded-full transition-colors"
             >
-              <LogOut className="h-4 w-4" />
-            </button>
+              <span>View Public Gallery</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-[#2B1C14] truncate">{displayName}</p>
+                <p className="text-[11px] text-[#704638] truncate">{email}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void signOut()}
+                title="Sign Out"
+                aria-label="Sign Out"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#704638]/25 bg-[#F7F1E8]/70 text-[#704638] hover:bg-[#3A281F] hover:text-[#F7F1E8] transition-colors"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </aside>
 
-      {/* Mobile Header & Drawer */}
-      <div className="flex-1 flex flex-col lg:pl-72 min-w-0">
-        <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-16 bg-[#F3EBDD] border-b border-[#704638]/18">
-          <Link to="/">
-            <AtelierLogo size="sm" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setSidebarOpen((v) => !v)}
-            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#704638]/30 rounded-[2px]"
-          >
-            {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+      {/* Mobile Header & Frosted Drawer */}
+      <div className="relative z-10 flex-1 flex flex-col lg:pl-[296px] min-w-0">
+        <header className="lg:hidden sticky top-0 z-30 p-3 pb-0">
+          <div className="studio-glass-strong rounded-full flex items-center justify-between px-4 h-14">
+            <Link to="/">
+              <AtelierLogo variant="blend" size="sm" className="!h-8" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((v) => !v)}
+              aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
+              className="inline-flex h-9 w-9 items-center justify-center border border-[#704638]/25 bg-[#F7F1E8]/80 rounded-full"
+            >
+              {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </header>
 
         {sidebarOpen && (
           <div className="lg:hidden fixed inset-0 z-40 flex">
-            <div className="w-72 max-w-[85vw] bg-[#F3EBDD] h-full p-4 flex flex-col border-r border-[#704638]/25 shadow-xl">
+            <div className="w-72 max-w-[85vw] studio-glass-strong h-full p-4 flex flex-col border-r border-[#704638]/20 shadow-2xl">
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#704638]/15">
-                <span className="text-[11px] uppercase tracking-[0.16em] text-[#A85F48]">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-[#9A4F38] font-semibold">
                   Artist Studio
                 </span>
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
                   aria-label="Close sidebar"
-                  className="p-1"
+                  className="p-1.5 rounded-full hover:bg-[#E9DCCE]/60"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
               <div className="flex-1 overflow-y-auto">
@@ -165,21 +178,21 @@ export const AdminLayout: React.FC = () => {
                   href={storefrontPublicUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 py-2.5 text-xs uppercase tracking-[0.12em] border border-[#704638]/30 bg-[#F7F1E8] rounded-[2px]"
+                  className="flex items-center justify-center gap-2 py-2.5 text-xs uppercase tracking-[0.12em] border border-[#704638]/30 bg-[#F7F1E8]/85 rounded-full"
                 >
                   View Gallery <ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="w-full py-2.5 text-xs uppercase tracking-[0.12em] border border-[#704638]/30 text-[#704638] rounded-[2px]"
+                  className="w-full py-2.5 text-xs uppercase tracking-[0.12em] border border-[#704638]/30 text-[#704638] rounded-full"
                 >
                   Sign Out
                 </button>
               </div>
             </div>
             <div
-              className="flex-1 bg-[#3A281F]/40"
+              className="flex-1 bg-[#3A281F]/35 backdrop-blur-sm"
               onClick={() => setSidebarOpen(false)}
             />
           </div>

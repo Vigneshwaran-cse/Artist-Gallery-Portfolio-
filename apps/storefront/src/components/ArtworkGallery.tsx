@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { ArtworkWithDetails, SupportedCurrency } from '@atelier/shared-types';
+import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { AnimatedSection } from './AnimatedSection';
 import { ExhibitionArtworkCard } from './ExhibitionArtworkCard';
 
@@ -10,16 +11,17 @@ interface ArtworkGalleryProps {
 }
 
 /**
- * Art-directed exhibition layout using intentional repeating CSS Grid compositions:
- * - Opening wing: Prominent featured artwork left (col-span-7) + vertical duo right (col-span-5)
- * - Alternating 3-across balanced rows and mirrored asymmetric wings for subsequent groups
- * Zero orphaned columns, aligned plaques, and true orientation preservation.
+ * Art-directed exhibition layout:
+ * - Mobile / Tablet (`<1024px`): Unified responsive grid (2-column across 375px–1023px,
+ *   1-column below 370px) with zero orphan block gaps and 1:1 DOM parity.
+ * - Desktop (`>=1024px`): Repeating asymmetric architectural wings & 3-across rows.
  */
 export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
   artworks,
   currency,
   onSelectArtwork,
 }) => {
+  const { isCompactStage } = useResponsiveExhibition();
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -38,14 +40,14 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
     return () => window.removeEventListener('scroll', updateProgress);
   }, [artworks.length]);
 
-  // Split gallery deterministically into 3-work architectural blocks so every row aligns cleanly
+  // Split desktop gallery deterministically into 3-work architectural blocks so every row aligns cleanly
   const blocks: ArtworkWithDetails[][] = [];
   for (let i = 0; i < artworks.length; i += 3) {
     blocks.push(artworks.slice(i, i + 3));
   }
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-12">
       {/* Gallery Progress Header */}
       <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-[#54362B]">
         <span>
@@ -62,8 +64,28 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
         </div>
       </div>
 
-      {/* Deliberate Exhibition Wing Composition */}
-      <div className="space-y-14 sm:space-y-16">
+      {isCompactStage ? (
+        <AnimatedSection
+          key={`compact-gallery-${artworks.length}`}
+          triggerKey={artworks.map((a) => a.id).join(',')}
+          mode="stagger-children"
+          className="grid grid-cols-1 min-[370px]:grid-cols-2 gap-3.5 sm:gap-6 items-stretch [&>*:last-child:nth-child(odd)]:min-[370px]:col-span-2 [&>*:last-child:nth-child(odd)]:min-[370px]:w-[calc(50%-0.45rem)] [&>*:last-child:nth-child(odd)]:min-[370px]:mx-auto"
+        >
+          {artworks.map((artwork, i) => (
+            <ExhibitionArtworkCard
+              key={artwork.id}
+              artwork={artwork}
+              currency={currency}
+              onSelect={onSelectArtwork}
+              sizeVariant="standard"
+              compactMobile
+              loading={i < 4 ? 'eager' : 'lazy'}
+            />
+          ))}
+        </AnimatedSection>
+      ) : (
+        /* Desktop Asymmetric Exhibition Wing Composition */
+        <div className="space-y-14 sm:space-y-16">
         {blocks.map((block, blockIdx) => {
           const blockTriggerKey = block.map((b) => b.id).join(',');
 
@@ -200,7 +222,8 @@ export const ArtworkGallery: React.FC<ArtworkGalleryProps> = ({
             </AnimatedSection>
           );
         })}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

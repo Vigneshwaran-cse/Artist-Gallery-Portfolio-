@@ -57,17 +57,19 @@ const OrderRequestCard: React.FC<{
   };
 
   return (
-    <article className="bg-[#F3EBDD]/75 border border-[#704638]/20 p-5 sm:p-6 rounded-[2px] space-y-4">
+    <article className="studio-glass-strong p-5 sm:p-6 rounded-2xl space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           {order.artwork && (
-            <img
-              src={getArtworkImageSrc(
-                order.artwork.preview_image_path || order.artwork.original_image_path,
-              )}
-              alt={order.artwork_title_snapshot}
-              className="h-20 w-20 object-contain bg-white border border-[#704638]/25 p-1 rounded-[2px] shrink-0"
-            />
+            <div className="studio-frame-thumb shrink-0">
+              <img
+                src={getArtworkImageSrc(
+                  order.artwork.preview_image_path || order.artwork.original_image_path,
+                )}
+                alt={order.artwork_title_snapshot}
+                className="h-20 w-20 object-contain block"
+              />
+            </div>
           )}
           <div className="space-y-1">
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#A85F48]">
@@ -162,11 +164,14 @@ export const OrderRequestsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-[#704638]/18 pb-6">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-          Collector Acquisitions
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+      <header className="border-b border-[#704638]/18 pb-6 space-y-1.5">
+        <div className="flex items-center gap-3">
+          <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+            Collector Acquisitions
+          </p>
+          <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+        </div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
           Order Requests
         </h1>
       </header>
@@ -179,10 +184,10 @@ export const OrderRequestsPage: React.FC = () => {
             key={s}
             type="button"
             onClick={() => setFilterStatus(s)}
-            className={`px-3.5 py-1.5 text-xs uppercase tracking-[0.12em] rounded-[2px] border ${
+            className={`px-4 py-1.5 text-xs uppercase tracking-[0.12em] rounded-full border transition-all ${
               filterStatus === s
-                ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F]'
-                : 'bg-[#F3EBDD] text-[#3A281F] border-[#704638]/25'
+                ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F] shadow-sm'
+                : 'studio-glass text-[#3A281F] hover:text-[#A85F48]'
             }`}
           >
             {s === 'all' ? 'All' : s}

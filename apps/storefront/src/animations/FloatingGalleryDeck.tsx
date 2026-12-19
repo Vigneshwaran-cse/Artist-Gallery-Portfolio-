@@ -22,7 +22,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
   currency,
   onSelectArtwork,
 }) => {
-  const { isMobile, prefersReducedMotion } = useResponsiveExhibition();
+  const { isMobile, isWideDesktop, prefersReducedMotion } = useResponsiveExhibition();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -109,90 +109,101 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
       aria-roledescription="carousel"
       aria-label="Curated exhibition showcase"
     >
-      {/* Mobile presentation: Dominant centered artwork + subtle preview of next */}
+      {/* Mobile presentation: Dominant centered artwork with smaller flanking background pieces behind it */}
       {isMobile ? (
         <div
-          className="relative overflow-hidden py-4"
+          className="relative py-2"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="flex items-center justify-center gap-3">
-            <motion.div
-              key={activeArtwork.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="w-[82%] shrink-0"
-            >
-              <button
-                type="button"
-                onClick={() => onSelectArtwork(activeArtwork)}
-                className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
-              >
-                <ExhibitionFrame
-                  src={getArtworkImageSrc(
-                    activeArtwork.preview_image_path || activeArtwork.original_image_path,
-                  )}
-                  alt={activeArtwork.alt_text || activeArtwork.title}
-                  frameStyle={activeArtwork.frame_style}
-                  imageWidth={activeArtwork.image_width}
-                  imageHeight={activeArtwork.image_height}
-                  loading="eager"
-                  maxHeightPx={380}
-                  hovered
-                />
-              </button>
-            </motion.div>
+          <div className="perspective-gallery relative mx-auto h-[296px] flex items-center justify-center overflow-visible">
+            {artworks.map((item, idx) => {
+              const slot = getRelativeSlot(idx);
+              if (slot === 'hidden') return null;
 
-            {count > 1 && (
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label={`Preview next work: ${artworks[nextIndex]!.title}`}
-                className="w-[26%] shrink-0 opacity-60 scale-90 transition-opacity hover:opacity-85 focus:outline-none"
-              >
-                <ExhibitionFrame
-                  src={getArtworkImageSrc(
-                    artworks[nextIndex]!.preview_image_path ||
-                      artworks[nextIndex]!.original_image_path,
-                  )}
-                  alt={artworks[nextIndex]!.alt_text || artworks[nextIndex]!.title}
-                  frameStyle={artworks[nextIndex]!.frame_style}
-                  imageWidth={artworks[nextIndex]!.image_width}
-                  imageHeight={artworks[nextIndex]!.image_height}
-                  loading="eager"
-                  maxHeightPx={250}
-                />
-              </button>
-            )}
+              const isCenter = slot === 'center';
+              const isPrev = slot === 'prev';
+              const xOffset = isCenter ? 0 : isPrev ? -80 : 80;
+              const yOffset = isCenter ? 0 : 14;
+              const rotate = prefersReducedMotion ? 0 : isCenter ? 0 : isPrev ? -5.5 : 5.5;
+              const scale = isCenter ? 1 : 0.74;
+              const zIndex = isCenter ? 30 : isPrev ? 14 : 16;
+
+              return (
+                <motion.div
+                  key={item.id}
+                  data-slot={slot}
+                  initial={false}
+                  animate={{
+                    x: xOffset,
+                    y: yOffset,
+                    rotate,
+                    scale,
+                    opacity: isCenter ? 1 : 0.94,
+                  }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.65,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ zIndex }}
+                  className="perspective-card absolute w-[206px]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isCenter) {
+                        onSelectArtwork(item);
+                      } else {
+                        setIsPaused(true);
+                        setActiveIndex(idx);
+                      }
+                    }}
+                    aria-label={
+                      isCenter ? `Open ${item.title}` : `Bring ${item.title} to center`
+                    }
+                    className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48] rounded-[2px]"
+                  >
+                    <ExhibitionFrame
+                      src={getArtworkImageSrc(item.preview_image_path || item.original_image_path)}
+                      alt={item.alt_text || item.title}
+                      frameStyle={item.frame_style}
+                      imageWidth={item.image_width}
+                      imageHeight={item.image_height}
+                      hovered={isCenter}
+                      loading="eager"
+                      maxHeightPx={isCenter ? 255 : 215}
+                    />
+                  </button>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       ) : (
-        /* Desktop & Tablet spatial 3D perspective stage */
-        <div
-          className="perspective-gallery relative mx-auto h-[460px] lg:h-[540px] flex items-center justify-center overflow-visible"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
+        /* Desktop & Tablet spatial 2.5D perspective stage (uses X/Y/scale/rotateY + zIndex without negative translateZ so background cards remain 100% clickable) */
+        <div className="perspective-gallery relative mx-auto h-[435px] lg:h-[465px] xl:h-[525px] flex items-center justify-center overflow-visible">
           {artworks.map((item, idx) => {
             const slot = getRelativeSlot(idx);
             if (slot === 'hidden') return null;
 
             const isCenter = slot === 'center';
             const isPrev = slot === 'prev';
-            const rotateY = prefersReducedMotion ? 0 : isCenter ? 0 : isPrev ? 3.8 : -3.8;
-            const translateX = isCenter ? '0%' : isPrev ? '-58%' : '58%';
-            const translateZ = prefersReducedMotion ? 0 : isCenter ? 0 : -110;
-            const scale = isCenter ? 1 : 0.78;
-            const opacity = isCenter ? 1 : 0.68;
+            const rotateY = prefersReducedMotion ? 0 : isCenter ? 0 : isPrev ? 4.5 : -4.5;
+            const sidePct = isWideDesktop ? '56%' : '48%';
+            const translateX = isCenter ? '0%' : isPrev ? `-${sidePct}` : sidePct;
+            const translateY = isCenter ? 0 : 12;
+            const scale = isCenter ? 1 : 0.72;
+            const opacity = isCenter ? 1 : 0.94;
             const zIndex = isCenter ? 30 : 15;
 
             return (
               <motion.div
                 key={item.id}
+                data-slot={slot}
                 initial={false}
                 animate={{
                   x: translateX,
-                  z: translateZ,
+                  y: translateY,
                   rotateY,
                   scale,
                   opacity,
@@ -201,21 +212,25 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                   duration: prefersReducedMotion ? 0 : 0.85,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                style={{ zIndex, transformStyle: 'preserve-3d' }}
-                className="absolute w-[290px] sm:w-[320px] lg:w-[360px]"
+                style={{ zIndex }}
+                className="perspective-card absolute w-[290px] sm:w-[330px] lg:w-[345px] xl:w-[430px]"
               >
                 <button
                   type="button"
                   onClick={() => {
-                    if (isCenter) onSelectArtwork(item);
-                    else setActiveIndex(idx);
+                    if (isCenter) {
+                      onSelectArtwork(item);
+                    } else {
+                      setIsPaused(true);
+                      setActiveIndex(idx);
+                    }
                   }}
                   aria-label={
                     isCenter
                       ? `Open ${item.title}`
                       : `Bring ${item.title} to center`
                   }
-                  className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48] rounded-[2px]"
+                  className="group block w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48] rounded-[2px]"
                 >
                   <ExhibitionFrame
                     src={getArtworkImageSrc(item.preview_image_path || item.original_image_path)}
@@ -225,7 +240,15 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                     imageHeight={item.image_height}
                     hovered={isCenter}
                     loading="eager"
-                    maxHeightPx={390}
+                    maxHeightPx={
+                      isWideDesktop
+                        ? isCenter
+                          ? 450
+                          : 365
+                        : isCenter
+                          ? 390
+                          : 320
+                    }
                   />
                 </button>
               </motion.div>
@@ -243,18 +266,21 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
           transition={{ duration: prefersReducedMotion ? 0 : 0.55 }}
           className="max-w-xl space-y-2"
         >
-          <div className="flex items-center justify-center gap-2.5 flex-wrap">
+          <div className="flex items-center justify-center gap-2 flex-wrap">
             {activeArtwork.category && (
-              <span className="text-[11px] uppercase tracking-[0.16em] text-[#A85F48]">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.14em] bg-[#F8EFDF]/90 border border-[#79563E]/20 text-[#79563E]">
                 {activeArtwork.category.name}
               </span>
             )}
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.14em] bg-[#F8EFDF]/90 border border-[#79563E]/20 text-[#79563E]">
+              {activeArtwork.artwork_type === 'digital' ? 'Digital Edition' : 'Original Art'}
+            </span>
             <AvailabilityBadge availability={activeArtwork.availability} />
           </div>
-          <h3 className="font-serif text-2xl sm:text-3xl text-[#3A281F] font-medium">
+          <h3 className="font-serif text-2xl sm:text-3xl text-[#382419] font-semibold">
             {activeArtwork.title}
           </h3>
-          <p className="text-sm text-[#704638]">
+          <p className="text-sm text-[#79563E]">
             {[
               activeArtwork.medium,
               activeArtwork.dimensions,
@@ -271,6 +297,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
             <StudioButton
               variant="secondary"
               size="sm"
+              className="!rounded-full !border-[#79563E]/40 !bg-[#F8EFDF]/90 hover:!bg-[#382419] hover:!text-[#F8EFDF]"
               onClick={() => onSelectArtwork(activeArtwork)}
             >
               View Artwork
@@ -279,7 +306,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
         </motion.div>
 
         {count > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-4">
+          <div className="mt-5 flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => {
@@ -287,7 +314,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                 goPrev();
               }}
               aria-label="Previous artwork"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#704638]/30 bg-[#F7F1E8] text-[#3A281F] hover:bg-[#E9DCCE] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
+              className="studio-glass inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#79563E]/30 text-[#382419] hover:bg-[#382419] hover:text-[#F8EFDF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -307,7 +334,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                       setActiveIndex(idx);
                     }}
                     className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48] ${
-                      active ? 'w-7 bg-[#A85F48]' : 'w-2 bg-[#704638]/30 hover:bg-[#704638]/55'
+                      active ? 'w-7 bg-[#A85F48]' : 'w-2 bg-[#79563E]/30 hover:bg-[#79563E]/55'
                     }`}
                   />
                 );
@@ -321,7 +348,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                 goNext();
               }}
               aria-label="Next artwork"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#704638]/30 bg-[#F7F1E8] text-[#3A281F] hover:bg-[#E9DCCE] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
+              className="studio-glass inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#79563E]/30 text-[#382419] hover:bg-[#382419] hover:text-[#F8EFDF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -329,7 +356,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
         )}
 
         {count > 1 && (
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
+          <div className="mt-4 sm:mt-5 w-full flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center items-center gap-2 max-w-3xl mx-auto pl-1 pr-6 sm:px-1 [mask-image:linear-gradient(to_right,black_88%,transparent_100%)] sm:[mask-image:none]">
             {artworks.map((work, idx) => {
               const active = idx === safeIndex;
               return (
@@ -340,7 +367,7 @@ export const FloatingGalleryDeck: React.FC<FloatingGalleryDeckProps> = ({
                     setIsPaused(true);
                     setActiveIndex(idx);
                   }}
-                  className={`px-3 py-1 rounded-full text-[11px] tracking-[0.06em] transition-colors border ${
+                  className={`shrink-0 px-3 py-1.5 sm:py-1 rounded-full text-[11px] tracking-[0.06em] transition-colors border ${
                     active
                       ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F]'
                       : 'studio-glass text-[#54362B] hover:border-[#A85F48]'

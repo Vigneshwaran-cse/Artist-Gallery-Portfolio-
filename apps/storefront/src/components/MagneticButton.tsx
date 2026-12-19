@@ -30,13 +30,13 @@ export type MagneticButtonProps = LinkVariantProps | ActionVariantProps;
 
 const VARIANT_CLASSES: Record<MagneticButtonVariant, string> = {
   primary:
-    'bg-[#A85F48] text-[#F7F1E8] hover:bg-[#704638] border border-[#A85F48] shadow-[0_12px_26px_-10px_rgba(168,95,72,0.55)]',
+    'bg-[#6D3D28] text-[#F8EFDF] hover:bg-[#382419] border border-[#5C311E] shadow-[0_12px_26px_-10px_rgba(56,36,25,0.45)]',
   glass:
-    'studio-glass text-[#3A281F] hover:bg-[#F7F1E8]/95 hover:border-[#A85F48]/45',
+    'studio-glass text-[#382419] hover:bg-[#F8EFDF]/95 hover:border-[#A85F48]/45',
   outline:
-    'border border-[#3A281F]/45 text-[#3A281F] hover:bg-[#3A281F] hover:text-[#F7F1E8]',
+    'border border-[#382419]/45 text-[#382419] hover:bg-[#382419] hover:text-[#F8EFDF]',
   'dark-glass':
-    'studio-glass-dark text-[#F7F1E8] hover:bg-[#F7F1E8]/20',
+    'studio-glass-dark text-[#F8EFDF] hover:bg-[#F8EFDF]/20',
 };
 
 /**

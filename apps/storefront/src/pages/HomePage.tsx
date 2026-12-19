@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import type { ArtworkWithDetails } from '@atelier/shared-types';
@@ -15,6 +15,7 @@ import { HeroExperience } from '../components/HeroExperience';
 import { MagneticButton } from '../components/MagneticButton';
 import { OrderRequestModal } from '../components/OrderRequestModal';
 import { useArtworkAcquisitionFlow } from '../hooks/useArtworkAcquisitionFlow';
+import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import {
   useActiveCategories,
   useHomepageArtworks,
@@ -47,6 +48,9 @@ export const HomePage: React.FC = () => {
   const { data: publishedArtworks = [], isLoading: galleryLoading } = usePublishedArtworks({
     sort: 'curated',
   });
+
+  const { isMobile } = useResponsiveExhibition();
+  const [showAllMobileWorks, setShowAllMobileWorks] = useState(false);
 
   const flow = useArtworkAcquisitionFlow();
   const currency = studioCopy?.currency ?? 'INR';
@@ -94,18 +98,20 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      {/* 1. HERO EXPERIENCE — Layered Sunlit 2.5D Gallery Wall */}
+      {/* 1. HERO EXPERIENCE — Layered Sunlit 2.5D Gallery Arch & Shuffled Carousel */}
       <HeroExperience
         studioCopy={studioCopy}
         featuredArtworks={featuredArtworks}
         totalPublishedCount={publishedArtworks.length}
         isLoading={homepageLoading || galleryLoading}
-        onSelectArtwork={flow.openLightbox}
+        isInspecting={Boolean(flow.lightboxArtwork)}
       />
 
-      {/* 2. FEATURED COLLECTION — INTERACTIVE PRIORITY SHOWCASE */}
+      {/* 2. FEATURED COLLECTION — STUDIO WORKBENCH CAROUSEL & FILTER PILLS */}
       <FeaturedArtwork
         featuredArtworks={featuredArtworks}
+        publishedArtworks={publishedArtworks}
+        categories={categories}
         totalPublishedCount={publishedArtworks.length}
         currency={currency}
         isLoading={homepageLoading || galleryLoading}
@@ -118,23 +124,23 @@ export const HomePage: React.FC = () => {
 
       {/* 4. FROM THE COMPLETE COLLECTION — ALL REMAINING PUBLISHED WORKS (FLORALS, ANIMALS, MANDALAS, LANDSCAPES) */}
       {remainingArtworks.length > 0 && (
-        <section className="py-14 sm:py-20 bg-[#EFE1D0]/30 border-t border-[#704638]/10 overflow-hidden">
-          <div className="studio-container space-y-10 sm:space-y-12">
+        <section className="py-10 sm:py-16 lg:py-20 bg-[#EFE1D0]/30 border-t border-[#704638]/10 overflow-hidden">
+          <div className="studio-container space-y-7 sm:space-y-12">
             <AnimatedSection
               mode="headline-reveal"
               className="flex flex-col md:flex-row md:items-end justify-between gap-4"
             >
               <div className="max-w-2xl space-y-2.5">
                 <div className="flex items-center gap-3">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#A85F48]">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A4F38] font-medium">
                     The Complete Collection
                   </p>
                   <span className="h-px w-8 bg-[#A85F48]/45" aria-hidden="true" />
                 </div>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3A281F]">
+                <h2 className="font-serif text-[clamp(1.75rem,7vw,2.35rem)] sm:text-4xl lg:text-5xl font-semibold text-[#2B1C14]">
                   More Works from the Studio
                 </h2>
-                <p className="text-sm sm:text-base text-[#54362B] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#4C3227] leading-relaxed">
                   Every published flower drawing, portrait, animal study, mandala, landscape, and
                   illustration — displayed alongside the featured collection.
                 </p>
@@ -150,19 +156,37 @@ export const HomePage: React.FC = () => {
 
             <AnimatedSection
               mode="stagger-children"
-              triggerKey={remainingArtworks.map((w) => w.id).join(',')}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 items-start"
+              triggerKey={`${remainingArtworks.length}-${showAllMobileWorks}`}
+              className="grid grid-cols-1 min-[370px]:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-8 lg:gap-10 items-stretch [&>*:last-child:nth-child(odd)]:min-[370px]:max-lg:col-span-2 [&>*:last-child:nth-child(odd)]:min-[370px]:max-lg:w-[calc(50%-0.45rem)] [&>*:last-child:nth-child(odd)]:min-[370px]:max-lg:mx-auto"
             >
-              {remainingArtworks.map((artwork) => (
+              {(isMobile && !showAllMobileWorks
+                ? remainingArtworks.slice(0, 6)
+                : remainingArtworks
+              ).map((artwork) => (
                 <ExhibitionArtworkCard
                   key={artwork.id}
                   artwork={artwork}
                   currency={currency}
                   onSelect={flow.openLightbox}
                   sizeVariant="standard"
+                  compactMobile
                 />
               ))}
             </AnimatedSection>
+
+            {isMobile && remainingArtworks.length > 6 && (
+              <div className="pt-2 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllMobileWorks((prev) => !prev)}
+                  className="studio-glass inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] text-[#3A281F] hover:border-[#A85F48] transition-colors"
+                >
+                  {showAllMobileWorks
+                    ? 'Show Fewer Works'
+                    : `Show All ${remainingArtworks.length} Studio Works`}
+                </button>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -171,9 +195,9 @@ export const HomePage: React.FC = () => {
       <BotanicalExhibitionBand>
         {(parallaxStyle) => (
           <div className="studio-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
               <motion.div style={parallaxStyle as { y: number }} className="lg:col-span-5">
-                <div className="border-[6px] border-[#704638] bg-[#F7F1E8] p-3 shadow-[0_22px_42px_-14px_rgba(58,40,31,0.26)] rounded-[3px]">
+                <div className="border-[5px] sm:border-[6px] border-[#704638] bg-[#F7F1E8] p-2 sm:p-3 shadow-[0_22px_42px_-14px_rgba(58,40,31,0.26)] rounded-[3px]">
                   <img
                     src="/brand/floral-mood-reference.png"
                     alt="Studio worktable with paints, brushes, and handmade drawing at Atelier Noire"
@@ -186,11 +210,11 @@ export const HomePage: React.FC = () => {
                 </p>
               </motion.div>
 
-              <AnimatedSection mode="headline-reveal" className="lg:col-span-7 space-y-5">
+              <AnimatedSection mode="headline-reveal" className="lg:col-span-7 space-y-4 sm:space-y-5">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
                   About the Artist
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3A281F] leading-tight">
+                <h2 className="font-serif text-[clamp(1.75rem,7vw,2.35rem)] sm:text-4xl lg:text-5xl font-medium text-[#3A281F] leading-tight">
                   {studioCopy?.about_heading ?? 'A creative mind behind every creation.'}
                 </h2>
                 <p className="text-sm sm:text-base text-[#3A281F]/90 leading-relaxed whitespace-pre-line">
@@ -214,14 +238,14 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 7. FINAL SECTION — FOUND SOMETHING YOU LOVE? */}
-      <section className="py-16 sm:py-24 bg-[#EFE1D0]/32 border-t border-[#704638]/12">
+      <section className="py-10 sm:py-20 lg:py-24 bg-[#EFE1D0]/32 border-t border-[#704638]/12">
         <div className="studio-container">
           <AnimatedSection
             mode="gentle-rise"
-            className="max-w-2xl mx-auto text-center space-y-5 studio-glass px-6 py-12 sm:px-12 sm:py-16 rounded-2xl"
+            className="max-w-2xl mx-auto text-center space-y-3.5 sm:space-y-5 studio-glass px-5 py-8 sm:px-12 sm:py-16 rounded-2xl"
           >
             <BotanicalDivider className="pb-1" />
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#3A281F]">
+            <h2 className="font-serif text-[clamp(1.75rem,7vw,2.35rem)] sm:text-4xl lg:text-5xl font-semibold text-[#2B1C14]">
               {studioCopy?.contact_heading ?? 'Found something you love?'}
             </h2>
             <p className="text-sm sm:text-base text-[#704638] leading-relaxed">

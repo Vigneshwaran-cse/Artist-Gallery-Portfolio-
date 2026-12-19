@@ -3,15 +3,77 @@
 @tailwind utilities;
 
 @layer base {
-  html, body {
-    background-color: #F7F1E8;
+  html,
+  body {
+    background-color: #EFE1D0;
     color: #3A281F;
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Matching sunlit cream plaster backdrop from Storefront aesthetic */
+.studio-plaster-wall {
+  background-color: #EFE1D0;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(239, 225, 208, 0.24) 0%,
+      rgba(239, 225, 208, 0.42) 100%
+    ),
+    url('/brand/plaster-sunlight-bg.webp');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* Frosted liquid-glass surfaces matching Customer Storefront UI */
+.studio-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(250, 241, 229, 0.8) 0%,
+    rgba(241, 227, 210, 0.66) 100%
+  );
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 14px 32px -14px rgba(58, 40, 31, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.studio-glass-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(252, 246, 237, 0.88) 0%,
+    rgba(244, 231, 215, 0.76) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.12);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 22px 46px -18px rgba(58, 40, 31, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.studio-frame-thumb {
+  border: 3px solid #4A3024;
+  background-color: #FCF7F0;
+  padding: 2px;
+  border-radius: 2px;
+  box-shadow: 0 6px 14px -6px rgba(58, 40, 31, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
   }
 }

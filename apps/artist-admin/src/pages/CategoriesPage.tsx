@@ -121,14 +121,17 @@ export const CategoriesPage: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <header className="border-b border-[#704638]/18 pb-6">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-          Gallery Taxonomy
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+      <header className="border-b border-[#704638]/18 pb-6 space-y-1.5">
+        <div className="flex items-center gap-3">
+          <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+            Gallery Taxonomy
+          </p>
+          <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+        </div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
           Categories
         </h1>
-        <p className="text-sm text-[#704638] mt-1">
+        <p className="text-sm text-[#54362B] mt-1">
           Create, reorder, activate, or safely archive categories shown in the public gallery.
         </p>
       </header>
@@ -138,7 +141,7 @@ export const CategoriesPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
           onSubmit={onSubmit}
-          className="lg:col-span-5 bg-[#F3EBDD]/80 border border-[#704638]/20 p-6 rounded-[2px] space-y-4"
+          className="lg:col-span-5 studio-glass-strong p-6 rounded-2xl space-y-4"
         >
           <h2 className="font-serif text-2xl text-[#3A281F]">
             {editingCategory ? `Edit "${editingCategory.name}"` : 'Add Category'}
@@ -230,7 +233,7 @@ export const CategoriesPage: React.FC = () => {
             categories.map((cat) => (
               <div
                 key={cat.id}
-                className="bg-[#F3EBDD]/70 border border-[#704638]/20 p-4 rounded-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="studio-glass p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#A85F48]/40 transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5">

@@ -13,6 +13,7 @@ import { StudioInput, StudioSelect } from '@atelier/shared-ui';
 import { getArtworkImageSrc } from '../lib/supabase';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 import { AnimatedSection } from './AnimatedSection';
+import { DecorativeCanvas } from './decor/DecorativeCanvas';
 
 interface CategoryShowcaseCardItem {
   category: Category;
@@ -62,33 +63,37 @@ export const GalleryCategoryFilter: React.FC<GalleryCategoryFilterProps> = (prop
     if (items.length === 0) return null;
 
     return (
-      <section className="py-14 sm:py-20 bg-[#EFE1D0]/22 overflow-hidden">
-        <div className="studio-container">
-          <AnimatedSection
-            mode="headline-reveal"
-            className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-12"
-          >
-            <div className="flex items-center justify-center gap-3">
-              <span className="h-px w-8 bg-[#A85F48]/45" aria-hidden="true" />
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#A85F48]">
-                An Artful Collection
-              </p>
-              <span className="h-px w-8 bg-[#A85F48]/45" aria-hidden="true" />
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium text-[#3A281F] leading-tight">
-              A Creative Journey Through Different Forms of Art.
-            </h2>
-            <p className="text-sm sm:text-base text-[#54362B] leading-relaxed">
-              Explore a collection that moves across animals, characters, portraits, flowers,
-              patterns, and peaceful scenes.
-            </p>
-          </AnimatedSection>
+      <section className="relative py-10 sm:py-20 pb-28 sm:pb-44 lg:pb-52 overflow-x-clip">
+        {/* Bottom-left & Bottom-right Botanical Parchment Clusters (08 & 14) */}
+        <DecorativeCanvas band="journey" />
 
-          {/* Horizontal 6-Card Frosted Strip on Desktop matching Reference Composition */}
-          <AnimatedSection
-            mode="stagger-children"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 xl:gap-5 items-stretch pt-2"
-          >
+        <div className="studio-container relative z-20">
+          <div className="max-w-[1220px] mx-auto">
+            <AnimatedSection
+              mode="headline-reveal"
+              className="text-center max-w-2xl mx-auto space-y-2 sm:space-y-3 mb-6 sm:mb-12"
+            >
+              <div className="flex items-center justify-center gap-3">
+                <span className="h-px w-8 bg-[#A85F48]/45" aria-hidden="true" />
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#A85F48] font-medium">
+                  The Artist&apos;s Journey
+                </p>
+                <span className="h-px w-8 bg-[#A85F48]/45" aria-hidden="true" />
+              </div>
+              <h2 className="font-serif text-[clamp(1.75rem,7vw,2.35rem)] sm:text-4xl lg:text-[2.95rem] font-bold text-[#382419] leading-tight">
+                A Creative Journey Through Different Forms of Art.
+              </h2>
+              <p className="text-[13.5px] sm:text-base text-[#79563E] leading-relaxed">
+                A curated collection that brings together detailed studies, expressive sketches,
+                floral forms, patterned art, and vibrant illustrations.
+              </p>
+            </AnimatedSection>
+
+            {/* Two-column mobile / Horizontal 6-Card Studio Grid on Desktop */}
+            <AnimatedSection
+              mode="stagger-children"
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-5 items-stretch pt-1 sm:pt-2"
+            >
             {items.map(({ category, count, representative }, idx) => {
               const subtleTilt =
                 isMobile || prefersReducedMotion
@@ -117,7 +122,7 @@ export const GalleryCategoryFilter: React.FC<GalleryCategoryFilterProps> = (prop
                   <Link
                     to={`/gallery?category=${encodeURIComponent(category.slug)}`}
                     aria-label={`View ${category.name} (${count} works)`}
-                    className="group studio-glass rounded-xl p-2.5 sm:p-3 flex flex-col justify-between h-full hover:border-[#A85F48]/50 transition-all shadow-[0_14px_28px_-14px_rgba(58,40,31,0.22)] hover:shadow-[0_24px_40px_-14px_rgba(58,40,31,0.3)]"
+                    className="group studio-glass rounded-xl p-2 sm:p-3 flex flex-col justify-between h-full hover:border-[#A85F48]/50 transition-all shadow-[0_14px_28px_-14px_rgba(58,40,31,0.22)] hover:shadow-[0_24px_40px_-14px_rgba(58,40,31,0.3)]"
                   >
                     {/* Upper Artwork Showcase Image */}
                     {representative ? (
@@ -131,28 +136,29 @@ export const GalleryCategoryFilter: React.FC<GalleryCategoryFilterProps> = (prop
                           width={representative.image_width ?? undefined}
                           height={representative.image_height ?? undefined}
                           loading="eager"
+                          decoding="async"
                           className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : (
-                      <div className="w-full aspect-[4/4.6] bg-[#E9DCCE]/60 border border-[#704638]/15 rounded-lg flex items-center justify-center text-[10px] uppercase tracking-[0.12em] text-[#704638]">
+                      <div className="w-full aspect-[4/4.3] bg-[#E9DCCE]/60 border border-[#704638]/15 rounded-lg flex items-center justify-center text-[10px] uppercase tracking-[0.12em] text-[#704638]">
                         Preparing
                       </div>
                     )}
 
                     {/* Bottom Label & Subtle Arrow Pill */}
-                    <div className="pt-3 px-1 pb-0.5 flex items-end justify-between gap-2">
+                    <div className="pt-2.5 sm:pt-3 px-0.5 sm:px-1 pb-0.5 flex items-end justify-between gap-1.5 sm:gap-2">
                       <div className="min-w-0">
-                        <span className="text-[10px] uppercase tracking-[0.12em] text-[#A85F48] block">
+                        <span className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-[#9A4F38] font-medium block">
                           {count} {count === 1 ? 'Work' : 'Works'}
                         </span>
-                        <h3 className="font-serif text-base sm:text-lg font-medium text-[#3A281F] group-hover:text-[#A85F48] transition-colors leading-snug">
+                        <h3 className="font-serif text-[14px] sm:text-base lg:text-lg font-medium text-[#2B1C14] group-hover:text-[#A85F48] transition-colors leading-snug">
                           {category.name}
                         </h3>
                       </div>
 
-                      <span className="shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#704638]/30 bg-[#F7F1E8]/80 text-[#3A281F] group-hover:bg-[#A85F48] group-hover:text-[#F7F1E8] group-hover:border-[#A85F48] transition-colors">
-                        <ArrowRight className="h-3.5 w-3.5" />
+                      <span className="shrink-0 inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-[#704638]/30 bg-[#F7F1E8]/80 text-[#3A281F] group-hover:bg-[#A85F48] group-hover:text-[#F7F1E8] group-hover:border-[#A85F48] transition-colors">
+                        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                       </span>
                     </div>
                   </Link>
@@ -160,6 +166,7 @@ export const GalleryCategoryFilter: React.FC<GalleryCategoryFilterProps> = (prop
               );
             })}
           </AnimatedSection>
+          </div>
         </div>
       </section>
     );

@@ -57,14 +57,17 @@ export const StudioContentPage: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <header className="border-b border-[#704638]/18 pb-6">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-          Editorial Copy &amp; Preferences
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+      <header className="border-b border-[#704638]/18 pb-6 space-y-1.5">
+        <div className="flex items-center gap-3">
+          <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+            Editorial Copy &amp; Preferences
+          </p>
+          <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+        </div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
           Studio Content
         </h1>
-        <p className="text-sm text-[#704638] mt-1">
+        <p className="text-sm text-[#54362B] mt-1">
           Update headlines, artist introduction, commission notes, and gallery currency directly.
         </p>
       </header>
@@ -73,7 +76,7 @@ export const StudioContentPage: React.FC = () => {
 
       <form
         onSubmit={onSubmit}
-        className="bg-[#F3EBDD]/75 border border-[#704638]/20 p-6 sm:p-8 rounded-[2px] space-y-6"
+        className="studio-glass-strong p-6 sm:p-8 rounded-2xl space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FieldWrapper

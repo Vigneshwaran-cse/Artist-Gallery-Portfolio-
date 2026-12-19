@@ -59,7 +59,11 @@ export const GlassNavigation: React.FC = () => {
       initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-40 pt-2.5 sm:pt-3.5 pb-1.5 pointer-events-none"
+      className={`sticky top-0 z-40 pt-2.5 sm:pt-3.5 pb-2 sm:pb-1.5 transition-all duration-300 ${
+        scrolled
+          ? 'pointer-events-auto lg:pointer-events-none bg-[#F5E6D2]/90 backdrop-blur-md border-b border-[#79563E]/12 shadow-[0_8px_22px_-12px_rgba(56,36,25,0.16)] lg:bg-transparent lg:backdrop-blur-none lg:border-b-0 lg:shadow-none'
+          : 'pointer-events-none'
+      }`}
     >
       <div className="studio-container">
         <div
@@ -71,9 +75,9 @@ export const GlassNavigation: React.FC = () => {
           <Link
             to="/"
             aria-label={`${BRAND_NAME} Home`}
-            className="studio-glass rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 shrink-0 hover:bg-[#F7F1E8]/95 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
+            className="studio-glass rounded-full px-2.5 py-1 sm:px-4 sm:py-2 shrink-0 hover:bg-[#F7F1E8]/95 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
           >
-            <AtelierLogo variant="blend" size="md" className="!h-9 sm:!h-11" />
+            <AtelierLogo variant="blend" size="md" className="!h-8 sm:!h-11" />
           </Link>
 
           {/* Desktop Center Glass Capsule Navigation (>=1024px prevents crowding at 768px tablet) */}
@@ -134,17 +138,17 @@ export const GlassNavigation: React.FC = () => {
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="flex lg:hidden items-center gap-1.5">
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <Link
               to="/gallery?focus=search"
               aria-label="Search gallery"
-              className="studio-glass inline-flex h-10 w-10 items-center justify-center rounded-full text-[#3A281F]"
+              className="studio-glass inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#3A281F]"
             >
               <Search className="h-4 w-4" />
             </Link>
             <Link
               to={isAuthenticated ? '/account' : '/auth'}
-              className="studio-glass inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-full text-xs uppercase tracking-[0.1em] text-[#3A281F]"
+              className="studio-glass inline-flex items-center justify-center min-h-[36px] sm:min-h-[40px] px-3 sm:px-3.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.1em] text-[#3A281F]"
             >
               {isAuthenticated ? 'Account' : 'Sign In'}
             </Link>
@@ -153,7 +157,7 @@ export const GlassNavigation: React.FC = () => {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="studio-glass inline-flex h-10 w-10 items-center justify-center rounded-full text-[#3A281F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
+              className="studio-glass inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#3A281F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A85F48]"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -161,44 +165,57 @@ export const GlassNavigation: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Glass Drawer */}
+      {/* Mobile Glass Drawer + Tap-Outside Scrim */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            className="lg:hidden pointer-events-auto studio-container mt-2"
-          >
-            <nav
-              aria-label="Mobile navigation"
-              className="studio-glass rounded-2xl p-5 flex flex-col gap-1 shadow-[0_24px_48px_-16px_rgba(58,40,31,0.28)]"
+          <>
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+              className="lg:hidden pointer-events-auto fixed inset-0 top-[62px] bg-[#24160F]/28 backdrop-blur-[2px]"
+            />
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
+              className="lg:hidden relative z-10 pointer-events-auto studio-container mt-2"
             >
-              {STOREFRONT_NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `py-3 px-3 text-sm uppercase tracking-[0.14em] rounded-lg transition-colors ${
-                      isActive
-                        ? 'bg-[#F7F1E8]/90 text-[#A85F48] font-medium'
-                        : 'text-[#3A281F] hover:bg-[#F7F1E8]/55'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <Link
-                to={isAuthenticated ? '/account' : '/auth'}
-                className="mt-3 inline-flex items-center justify-center min-h-[44px] bg-[#A85F48] text-[#F7F1E8] text-xs uppercase tracking-[0.14em] rounded-full"
+              <nav
+                aria-label="Mobile navigation"
+                className="studio-glass rounded-2xl p-4 sm:p-5 flex flex-col gap-1 divide-y divide-[#704638]/10 shadow-[0_24px_48px_-16px_rgba(58,40,31,0.28)]"
               >
-                {isAuthenticated ? 'My Collector Account' : 'Sign In / Create Account'}
-              </Link>
-            </nav>
-          </motion.div>
+                <div className="flex flex-col gap-1 pb-2">
+                  {STOREFRONT_NAV_ITEMS.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.to === '/'}
+                      className={({ isActive }) =>
+                        `py-3 px-3.5 text-sm uppercase tracking-[0.14em] rounded-xl transition-colors min-h-[44px] flex items-center ${
+                          isActive
+                            ? 'bg-[#F7F1E8]/95 text-[#A85F48] font-medium shadow-sm'
+                            : 'text-[#3A281F] hover:bg-[#F7F1E8]/55'
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
+                <Link
+                  to={isAuthenticated ? '/account' : '/auth'}
+                  className="mt-2 inline-flex items-center justify-center min-h-[46px] bg-[#6D3D28] text-[#F8EFDF] text-xs uppercase tracking-[0.15em] font-medium rounded-full"
+                >
+                  {isAuthenticated ? 'My Collector Account' : 'Sign In / Create Account'}
+                </Link>
+              </nav>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </motion.header>

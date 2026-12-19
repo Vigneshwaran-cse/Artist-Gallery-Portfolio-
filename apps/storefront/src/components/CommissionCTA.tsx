@@ -25,7 +25,7 @@ export const CommissionCTA: React.FC<CommissionCTAProps> = ({
   body = "A portrait of someone you love, a favourite character or an idea you've always wanted to see come to life. Let's turn your imagination into something beautiful.",
 }) => {
   return (
-    <section className="relative py-16 sm:py-24 bg-[#28382D] text-[#F7F1E8] overflow-hidden">
+    <section className="relative py-10 sm:py-20 lg:py-24 bg-[#28382D] text-[#F7F1E8] overflow-hidden">
       {/* Subtle warm radial lighting inside forest space */}
       <div
         aria-hidden="true"
@@ -33,10 +33,10 @@ export const CommissionCTA: React.FC<CommissionCTAProps> = ({
       />
 
       <div className="studio-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Atelier Table Mood Frame */}
-          <AnimatedSection mode="gentle-rise" className="lg:col-span-5">
-            <div className="border-[6px] border-[#704638] bg-[#F7F1E8] p-2.5 sm:p-3 rounded-[4px] shadow-[0_24px_48px_-14px_rgba(12,18,14,0.6)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
+          {/* Atelier Table Mood Frame (Desktop only — avoids repeating the studio table photo back-to-back below About on mobile) */}
+          <AnimatedSection mode="gentle-rise" className="hidden lg:block lg:col-span-5">
+            <div className="border-[5px] sm:border-[6px] border-[#704638] bg-[#F7F1E8] p-2 sm:p-3 rounded-[4px] shadow-[0_24px_48px_-14px_rgba(12,18,14,0.6)]">
               <img
                 src="/brand/floral-mood-reference.png"
                 alt="Hand-painted studio worktable with natural light and brushes at Atelier Noire"
@@ -47,12 +47,12 @@ export const CommissionCTA: React.FC<CommissionCTAProps> = ({
           </AnimatedSection>
 
           {/* Copy + Glass Option Chips + Magnetic CTA */}
-          <AnimatedSection mode="headline-reveal" className="lg:col-span-7 space-y-6">
+          <AnimatedSection mode="headline-reveal" className="lg:col-span-7 space-y-4 sm:space-y-6">
             <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#D8B6A5]">
               <Sparkles className="h-3.5 w-3.5" /> Custom Artwork
             </span>
 
-            <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#F7F1E8] leading-tight">
+            <h2 className="font-serif text-[clamp(1.8rem,7vw,2.35rem)] sm:text-5xl font-medium text-[#F7F1E8] leading-tight">
               {heading}
             </h2>
 

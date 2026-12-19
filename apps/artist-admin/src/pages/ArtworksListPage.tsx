@@ -460,18 +460,21 @@ export const ArtworksListPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#704638]/18 pb-6">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-            Catalog &amp; Bulk Curation
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-3">
+            <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+              Catalog &amp; Bulk Curation
+            </p>
+            <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+          </div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
             Artworks &amp; Drafts
           </h1>
         </div>
 
         <Link
           to="/artworks/new"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#A85F48] text-[#F7F1E8] hover:bg-[#704638] text-xs uppercase tracking-[0.14em] rounded-[2px]"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#A85F48] text-[#F7F1E8] hover:bg-[#704638] text-xs uppercase tracking-[0.14em] rounded-full shadow-[0_10px_22px_-8px_rgba(168,95,72,0.55)] transition-colors"
         >
           <PlusCircle className="h-4 w-4" /> Upload Artwork
         </Link>
@@ -498,10 +501,10 @@ export const ArtworksListPage: React.FC = () => {
               key={key}
               type="button"
               onClick={() => setStatusFilter(key)}
-              className={`px-3.5 py-2 text-xs uppercase tracking-[0.12em] rounded-[2px] border transition-colors ${
+              className={`px-4 py-2 text-xs uppercase tracking-[0.12em] rounded-full border transition-all ${
                 statusFilter === key
-                  ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F]'
-                  : 'bg-[#F3EBDD] text-[#3A281F] border-[#704638]/25 hover:border-[#A85F48]'
+                  ? 'bg-[#3A281F] text-[#F7F1E8] border-[#3A281F] shadow-sm'
+                  : 'studio-glass text-[#3A281F] hover:text-[#A85F48] hover:border-[#A85F48]/45'
               }`}
             >
               {label}
@@ -539,7 +542,7 @@ export const ArtworksListPage: React.FC = () => {
 
       {/* Bulk Selection & Actions Bar */}
       {filtered.length > 0 && (
-        <div className="bg-[#F3EBDD] border border-[#704638]/25 p-4 rounded-[2px] space-y-4">
+        <div className="studio-glass-strong p-4 rounded-2xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
@@ -690,10 +693,10 @@ export const ArtworksListPage: React.FC = () => {
             return (
               <div
                 key={art.id}
-                className={`border p-4 sm:p-5 rounded-[2px] flex flex-col lg:flex-row lg:items-center gap-4 transition-colors ${
+                className={`p-4 sm:p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center gap-4 transition-all ${
                   isSelected
-                    ? 'bg-[#E9DCCE]/60 border-[#A85F48]'
-                    : 'bg-[#F3EBDD]/70 border-[#704638]/20'
+                    ? 'studio-glass-strong ring-2 ring-[#A85F48]/55'
+                    : 'studio-glass hover:border-[#A85F48]/45'
                 }`}
               >
                 <div className="flex items-start sm:items-center gap-3.5 shrink-0">
@@ -712,11 +715,13 @@ export const ArtworksListPage: React.FC = () => {
 
                   <Link to={`/artworks/${art.id}/edit`} className="shrink-0">
                     {displayPath ? (
-                      <img
-                        src={getArtworkImageSrc(displayPath)}
-                        alt={art.alt_text || art.title}
-                        className="h-24 w-24 object-contain bg-white border border-[#704638]/25 p-1 rounded-[2px]"
-                      />
+                      <div className="studio-frame-thumb inline-block">
+                        <img
+                          src={getArtworkImageSrc(displayPath)}
+                          alt={art.alt_text || art.title}
+                          className="h-24 w-24 object-contain block"
+                        />
+                      </div>
                     ) : (
                       <div className="h-24 w-24 bg-[#F7F1E8] border border-dashed border-[#A85F48]/40 flex items-center justify-center text-[11px] text-[#704638] text-center p-2">
                         No Image

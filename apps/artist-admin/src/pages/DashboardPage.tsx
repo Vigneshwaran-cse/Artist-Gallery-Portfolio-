@@ -87,25 +87,28 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-8">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#704638]/18 pb-6">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-            Atelier Noire Studio
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-3">
+            <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+              Atelier Noire Studio
+            </p>
+            <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+          </div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
             Studio Overview
           </h1>
         </div>
 
         <Link
           to="/artworks/new"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#A85F48] text-[#F7F1E8] hover:bg-[#704638] text-xs uppercase tracking-[0.14em] rounded-[2px] transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#A85F48] text-[#F7F1E8] hover:bg-[#704638] text-xs uppercase tracking-[0.14em] rounded-full shadow-[0_10px_22px_-8px_rgba(168,95,72,0.55)] transition-colors"
         >
           <PlusCircle className="h-4 w-4" /> Upload New Painting
         </Link>
       </header>
 
       {incompleteDrafts > 0 && (
-        <div className="bg-[#E9DCCE]/70 border border-[#A85F48]/35 px-5 py-4 rounded-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="studio-glass px-5 py-4 rounded-xl border-l-4 border-l-[#A85F48] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-[#3A281F]">
               {incompleteDrafts} imported {incompleteDrafts === 1 ? 'artwork awaits' : 'artworks await'} metadata &amp; publication
@@ -129,12 +132,12 @@ export const DashboardPage: React.FC = () => {
           <Link
             key={item.label}
             to={item.to}
-            className="bg-[#F3EBDD] border border-[#704638]/20 p-4 sm:p-5 rounded-[2px] hover:border-[#A85F48] transition-colors space-y-2"
+            className="studio-glass p-4 sm:p-5 rounded-xl hover:border-[#A85F48]/45 hover:-translate-y-0.5 transition-all space-y-2"
           >
-            <p className="text-[11px] uppercase tracking-[0.12em] text-[#704638]">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-[#704638] font-medium">
               {item.label}
             </p>
-            <p className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+            <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
               {item.value}
             </p>
           </Link>
@@ -143,9 +146,9 @@ export const DashboardPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Recent Activity */}
-        <section className="lg:col-span-7 bg-[#F3EBDD]/70 border border-[#704638]/20 p-5 sm:p-6 rounded-[2px] space-y-4">
+        <section className="lg:col-span-7 studio-glass-strong p-5 sm:p-6 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl text-[#3A281F]">Recent Activity</h2>
+            <h2 className="font-serif text-2xl font-semibold text-[#2B1C14]">Recent Activity</h2>
           </div>
 
           {recentActivity.length === 0 ? (
@@ -175,12 +178,12 @@ export const DashboardPage: React.FC = () => {
         </section>
 
         {/* Recently Updated Artworks */}
-        <section className="lg:col-span-5 bg-[#F3EBDD]/70 border border-[#704638]/20 p-5 sm:p-6 rounded-[2px] space-y-4">
+        <section className="lg:col-span-5 studio-glass-strong p-5 sm:p-6 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl text-[#3A281F]">Latest Works</h2>
+            <h2 className="font-serif text-2xl font-semibold text-[#2B1C14]">Latest Works</h2>
             <Link
               to="/artworks"
-              className="text-xs uppercase tracking-[0.12em] text-[#A85F48] hover:underline"
+              className="text-xs uppercase tracking-[0.12em] text-[#9A4F38] font-medium hover:underline"
             >
               Manage All
             </Link>
@@ -196,15 +199,17 @@ export const DashboardPage: React.FC = () => {
                 <li key={art.id}>
                   <Link
                     to={`/artworks/${art.id}/edit`}
-                    className="flex items-center gap-3 p-2 bg-[#F7F1E8] border border-[#704638]/15 hover:border-[#A85F48] rounded-[2px] transition-colors"
+                    className="flex items-center gap-3.5 p-2.5 bg-[#FAF2E8]/75 border border-[#704638]/12 hover:border-[#A85F48]/45 rounded-xl transition-all"
                   >
-                    <img
-                      src={getArtworkImageSrc(art.preview_image_path || art.original_image_path)}
-                      alt={art.alt_text || art.title}
-                      className="h-12 w-12 object-contain bg-white border border-[#704638]/20 p-0.5 shrink-0"
-                    />
+                    <div className="studio-frame-thumb shrink-0">
+                      <img
+                        src={getArtworkImageSrc(art.preview_image_path || art.original_image_path)}
+                        alt={art.alt_text || art.title}
+                        className="h-12 w-12 object-contain block"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-[#3A281F] truncate">{art.title}</p>
+                      <p className="text-sm font-medium text-[#2B1C14] truncate">{art.title}</p>
                       <p className="text-xs text-[#704638]">
                         {art.is_published ? 'Published' : 'Draft'}
                         {art.show_on_homepage ? ' · Homepage' : ''}

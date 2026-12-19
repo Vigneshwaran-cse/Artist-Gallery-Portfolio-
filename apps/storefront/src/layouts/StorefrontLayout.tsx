@@ -57,17 +57,18 @@ export const StorefrontLayout: React.FC = () => {
   }, [prefersReducedMotion, isMobile]);
 
   return (
-    <div ref={wrapperRef} className="relative min-h-screen flex flex-col bg-[#EFE1D0] text-[#3A281F]">
-      {/* Layer 1: Background Plaster & Sunlight */}
+    <div ref={wrapperRef} className="relative min-h-screen flex flex-col bg-[#F5E6D2] text-[#382419]">
+      {/* Layer 1: Textured Parchment Paper Wall & Soft Warm Sunlight */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
           ref={plasterLayerRef}
           className="absolute -inset-[6%] studio-plaster-wall opacity-95 will-change-transform"
         />
-        {/* Layer 2: Subtle golden window light shimmer */}
+        <div className="absolute inset-0 studio-paper-grain opacity-85" />
+        {/* Layer 2: Subtle golden window light wash */}
         <div
           ref={lightWashRef}
-          className="absolute -inset-[10%] bg-[radial-gradient(58%_48%_at_76%_16%,rgba(255,250,240,0.34)_0%,transparent_72%),radial-gradient(48%_44%_at_18%_62%,rgba(216,182,165,0.16)_0%,transparent_74%)] will-change-transform"
+          className="absolute -inset-[10%] bg-[radial-gradient(58%_48%_at_76%_16%,rgba(248,239,223,0.42)_0%,transparent_72%),radial-gradient(48%_44%_at_18%_62%,rgba(216,169,154,0.16)_0%,transparent_74%)] will-change-transform"
         />
       </div>
 
@@ -81,7 +82,7 @@ export const StorefrontLayout: React.FC = () => {
 
       {/* Editorial Footer */}
       <footer className="relative z-10 bg-[#28382D] text-[#F7F1E8] border-t border-[#704638]/20">
-        <div className="studio-container py-14 sm:py-16">
+        <div className="studio-container py-10 sm:py-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
             <div className="md:col-span-5 space-y-5">
               <Link to="/" className="inline-block">

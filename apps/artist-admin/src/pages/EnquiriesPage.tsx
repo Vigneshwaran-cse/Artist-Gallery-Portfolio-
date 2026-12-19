@@ -38,11 +38,14 @@ export const EnquiriesPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-[#704638]/18 pb-6">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#A85F48]">
-          Studio Correspondence
-        </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+      <header className="border-b border-[#704638]/18 pb-6 space-y-1.5">
+        <div className="flex items-center gap-3">
+          <p className="text-[12px] uppercase tracking-[0.2em] text-[#9A4F38] font-semibold">
+            Studio Correspondence
+          </p>
+          <span className="h-[1.5px] w-8 bg-[#A85F48]/50" aria-hidden="true" />
+        </div>
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
           Contact Enquiries
         </h1>
       </header>
@@ -61,7 +64,7 @@ export const EnquiriesPage: React.FC = () => {
           {enquiries.map((item) => (
             <article
               key={item.id}
-              className="bg-[#F3EBDD]/75 border border-[#704638]/20 p-5 rounded-[2px] space-y-3"
+              className="studio-glass-strong p-5 rounded-2xl space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div>

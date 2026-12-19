@@ -426,7 +426,7 @@ export const ArtworkEditorPage: React.FC = () => {
                 Catalogue #{String(existingArtwork.artwork_number).padStart(2, '0')}
               </span>
             )}
-            <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#3A281F]">
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B1C14]">
               {isEditing ? `Edit "${existingArtwork?.title ?? 'Artwork'}"` : 'Upload New Artwork'}
             </h1>
           </div>
@@ -473,7 +473,7 @@ export const ArtworkEditorPage: React.FC = () => {
         {/* Left: Side-by-Side Original & Restored Comparison + Frame Preview */}
         <div className="xl:col-span-5 space-y-5">
           {/* Side-by-side Original vs Restored Image Cards */}
-          <div className="bg-[#F3EBDD]/80 border border-[#704638]/20 p-5 rounded-[2px] space-y-4">
+          <div className="studio-glass-strong p-5 rounded-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl text-[#3A281F]">
                 Original vs. Restored Comparison
@@ -623,7 +623,7 @@ export const ArtworkEditorPage: React.FC = () => {
 
           {/* Live Framed Preview */}
           {activePreviewPath && (
-            <div className="bg-[#F3EBDD]/80 border border-[#704638]/20 p-5 rounded-[2px] space-y-4">
+            <div className="studio-glass-strong p-5 rounded-2xl space-y-4">
               <div className="flex items-center justify-between text-xs text-[#704638]">
                 <span className="uppercase tracking-[0.14em] text-[#3A281F] font-medium">
                   Live Gallery Frame Preview
@@ -645,7 +645,7 @@ export const ArtworkEditorPage: React.FC = () => {
 
           {/* Additional Gallery Detail Views */}
           {isEditing && (
-            <div className="bg-[#F3EBDD]/80 border border-[#704638]/20 p-5 rounded-[2px] space-y-3">
+            <div className="studio-glass-strong p-5 rounded-2xl space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-xl text-[#3A281F]">Additional Detail Views</h2>
                 <label className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#704638]/35 bg-[#F7F1E8] text-xs uppercase tracking-[0.1em] rounded-[2px] cursor-pointer hover:border-[#A85F48]">
@@ -701,7 +701,7 @@ export const ArtworkEditorPage: React.FC = () => {
             e.preventDefault();
             handleSave(form.getValues('is_published'));
           }}
-          className="xl:col-span-7 bg-[#F3EBDD]/70 border border-[#704638]/20 p-6 sm:p-8 rounded-[2px] space-y-5"
+          className="xl:col-span-7 studio-glass-strong p-6 sm:p-8 rounded-2xl space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FieldWrapper
