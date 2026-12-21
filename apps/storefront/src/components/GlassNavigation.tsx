@@ -10,6 +10,7 @@ import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
 export const STOREFRONT_NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/exhibition', label: 'Exhibition' },
   { to: '/about', label: 'About' },
   { to: '/commissions', label: 'Commissions' },
   { to: '/contact', label: 'Contact' },

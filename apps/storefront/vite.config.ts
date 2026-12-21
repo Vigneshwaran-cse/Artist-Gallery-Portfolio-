@@ -15,6 +15,8 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
           query: ['@tanstack/react-query'],
+          three: ['three'],
+          r3f: ['@react-three/fiber'],
         },
       },
     },

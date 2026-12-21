@@ -8,6 +8,7 @@ import { AnimatedSection } from '../components/AnimatedSection';
 import { ArtworkViewer } from '../components/ArtworkViewer';
 import { AuthGateDialog } from '../components/AuthGateDialog';
 import { CommissionCTA } from '../components/CommissionCTA';
+import { ExhibitionInvite } from '../components/ExhibitionInvite';
 import { ExhibitionArtworkCard } from '../components/ExhibitionArtworkCard';
 import { FeaturedArtwork } from '../components/FeaturedArtwork';
 import { GalleryCategoryFilter } from '../components/GalleryCategoryFilter';
@@ -106,6 +107,9 @@ export const HomePage: React.FC = () => {
         isLoading={homepageLoading && featuredArtworks.length === 0}
         isInspecting={Boolean(flow.lightboxArtwork)}
       />
+
+      {/* 1b. DOORWAY TO THE 3D WALK-THROUGH EXHIBITION */}
+      <ExhibitionInvite artworks={allOrderedArtworks} />
 
       {/* 2. FEATURED COLLECTION — STUDIO WORKBENCH CAROUSEL & FILTER PILLS */}
       <FeaturedArtwork

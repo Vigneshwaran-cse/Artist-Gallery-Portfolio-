@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AtelierLogo, BotanicalDivider, InstagramLink } from '@atelier/shared-ui';
 import { useStudioAuth } from '../context/StudioAuthContext';
 import { useResponsiveExhibition } from '../hooks/useResponsiveExhibition';
+import { CursorLight } from '../components/CursorLight';
+import { ScrollProgress } from '../components/ScrollProgress';
 import { GlassNavigation, STOREFRONT_NAV_ITEMS } from '../components/GlassNavigation';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,6 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 export const StorefrontLayout: React.FC = () => {
   const { isAuthenticated } = useStudioAuth();
   const { isMobile, prefersReducedMotion } = useResponsiveExhibition();
+  const location = useLocation();
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const plasterLayerRef = useRef<HTMLDivElement | null>(null);
   const lightWashRef = useRef<HTMLDivElement | null>(null);
@@ -72,12 +76,25 @@ export const StorefrontLayout: React.FC = () => {
         />
       </div>
 
+      <ScrollProgress />
+      <CursorLight />
+
       {/* Layer 4: Floating Liquid-Glass Navigation */}
       <GlassNavigation />
 
       {/* Layers 3-4: Exhibition Content */}
       <main className="relative z-10 flex-1 -mt-[64px] sm:-mt-[76px] pt-[64px] sm:pt-[76px]">
-        <Outlet />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14, filter: 'blur(5px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Editorial Footer */}

@@ -1,7 +1,6 @@
 import { useQuery, type QueryClient } from '@tanstack/react-query';
-import type { Artwork } from '@atelier/shared-types';
+import type { Artwork, ArtworkWithDetails } from '@atelier/shared-types';
 import {
-  STUDIO_COPY_DEFAULTS,
   fetchActiveCategories,
   fetchArtworkBySlug,
   fetchHomepageArtworks,
@@ -52,29 +51,50 @@ function writePublicLocalCache(cacheKey: string, value: unknown): void {
   }
 }
 
+/**
+ * PREVIEW MODE: when no Supabase credentials are configured (e.g. first local run), the storefront shows the
+ * bundled public catalogue (the artist's real artworks, with local thumbnails) so the whole experience can be
+ * explored. Ordering / sign-in still require a real backend.
+ */
+function previewArtworks(filters: PublishedArtworksFilter = {}): ArtworkWithDetails[] {
+  let list = [...PUBLIC_PUBLISHED_ARTWORKS_SNAPSHOT];
+  if (filters.categoryId) list = list.filter((a) => a.category_id === filters.categoryId);
+  if (filters.categorySlug) list = list.filter((a) => a.category?.slug === filters.categorySlug);
+  if (filters.search) {
+    const q = filters.search.toLowerCase();
+    list = list.filter((a) => a.title.toLowerCase().includes(q));
+  }
+  if (filters.artworkType && filters.artworkType !== 'all') list = list.filter((a) => a.artwork_type === filters.artworkType);
+  if (filters.availability && filters.availability !== 'all') list = list.filter((a) => a.availability === filters.availability);
+  if (filters.sort === 'newest') list.sort((a, b) => b.created_at.localeCompare(a.created_at));
+  if (filters.sort === 'price_asc') list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  if (filters.sort === 'price_desc') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+  return list;
+}
+
 async function queryStudioCopy() {
-  if (!studioSupabase) return STUDIO_COPY_DEFAULTS;
+  if (!studioSupabase) return PUBLIC_STUDIO_COPY_SNAPSHOT;
   const data = await fetchStudioCopy(studioSupabase);
   writePublicLocalCache('studio-copy', data);
   return data;
 }
 
 async function queryActiveCategories() {
-  if (!studioSupabase) return [];
+  if (!studioSupabase) return PUBLIC_CATEGORIES_SNAPSHOT;
   const data = await fetchActiveCategories(studioSupabase);
   writePublicLocalCache('active-categories', data);
   return data;
 }
 
 async function queryHomepageArtworks() {
-  if (!studioSupabase) return [];
+  if (!studioSupabase) return PUBLIC_HOMEPAGE_ARTWORKS_SNAPSHOT;
   const data = await fetchHomepageArtworks(studioSupabase);
   writePublicLocalCache('homepage-artworks', data);
   return data;
 }
 
 async function queryPublishedArtworks(filters: PublishedArtworksFilter = {}) {
-  if (!studioSupabase) return [];
+  if (!studioSupabase) return previewArtworks(filters);
   const data = await fetchPublishedArtworks(studioSupabase, filters);
   const isDefaultCurated =
     (!filters.sort || filters.sort === 'curated') &&
@@ -176,7 +196,8 @@ export function useArtworkBySlug(slug: string | undefined) {
     queryKey: ['artwork-detail', slug],
     enabled: Boolean(slug),
     queryFn: async () => {
-      if (!studioSupabase || !slug) return null;
+      if (!slug) return null;
+      if (!studioSupabase) return PUBLIC_PUBLISHED_ARTWORKS_SNAPSHOT.find((a) => a.slug === slug) ?? null;
       return fetchArtworkBySlug(studioSupabase, slug);
     },
     staleTime: 20_000,
@@ -188,7 +209,8 @@ export function useRelatedArtworks(artwork: Pick<Artwork, 'id' | 'category_id'> 
     queryKey: ['related-artworks', artwork?.id, artwork?.category_id],
     enabled: Boolean(artwork?.id),
     queryFn: async () => {
-      if (!studioSupabase || !artwork) return [];
+      if (!artwork) return [];
+      if (!studioSupabase) return PUBLIC_PUBLISHED_ARTWORKS_SNAPSHOT.filter((a) => a.id !== artwork.id && a.category_id === artwork.category_id).slice(0, 4);
       return fetchRelatedArtworks(studioSupabase, artwork, 4);
     },
     staleTime: 30_000,

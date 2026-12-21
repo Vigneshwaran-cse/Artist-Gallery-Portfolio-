@@ -7,6 +7,9 @@ import { hydrateAndPrefetchStorefrontCatalog } from './hooks/useStudioQueries';
 import { StorefrontLayout } from './layouts/StorefrontLayout';
 import { HomePage } from './pages/HomePage';
 
+const ExhibitionPage = lazy(() =>
+  import('./pages/ExhibitionPage').then((m) => ({ default: m.ExhibitionPage })),
+);
 const GalleryPage = lazy(() =>
   import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })),
 );
@@ -100,6 +103,7 @@ export const App: React.FC = () => (
             }
           >
             <Routes>
+              <Route path="/exhibition" element={<ExhibitionPage />} />
               <Route element={<StorefrontLayout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/gallery" element={<GalleryPage />} />

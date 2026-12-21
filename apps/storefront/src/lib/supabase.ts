@@ -34,6 +34,7 @@ export function requireStudioClient(): StudioSupabaseClient {
 }
 
 export function getArtworkImageSrc(storagePath: string | null | undefined): string {
+  if (!studioSupabase) return getArtworkThumbnailSrc(storagePath); // preview mode: local thumbnails
   return resolveArtworkImageUrl(studioSupabase, storagePath);
 }
 

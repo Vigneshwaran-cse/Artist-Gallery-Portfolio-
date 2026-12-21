@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import type { ArtworkWithDetails, StudioCopyContent } from '@atelier/shared-types';
 import { DecorativeCanvas } from './decor/DecorativeCanvas';
-import { HeroArtworkShuffle } from './HeroArtworkShuffle';
+import { Hero3D } from './Hero3D';
 import { HeroTypography } from './HeroTypography';
 import { RosePetalLayer } from './RosePetalLayer';
 import { SunlitArchBackground } from './SunlitArchBackground';
@@ -52,7 +52,7 @@ export const HeroExperience: React.FC<HeroExperienceProps> = ({
             totalPublishedCount={totalPublishedCount}
           />
 
-          <HeroArtworkShuffle
+          <Hero3D
             featuredArtworks={featuredArtworks}
             isLoading={isLoading}
             isInspecting={isInspecting}
